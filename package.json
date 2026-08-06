@@ -5,6 +5,14 @@
   "engines": {
     "node": ">=22.0.0"
   },
+  "homepage": "https://mailport.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mailport/mailport.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mailport/mailport/issues"
+  },
   "scripts": {
     "build": "tsc --build --clean && tsc --build",
     "test": "vitest run",

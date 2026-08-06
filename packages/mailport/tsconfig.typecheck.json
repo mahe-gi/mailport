@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@mailport/core": ["../core/src/index.ts"],
+      "@mailport/mime": ["../mime/src/index.ts"],
+      "@mailport/smtp": ["../smtp/src/index.ts"],
+      "@mailport/testing": ["../testing/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*", "test/**/*"]
+}

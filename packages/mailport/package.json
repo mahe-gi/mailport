@@ -1,0 +1,44 @@
+{
+  "name": "mailport",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "description": "Unified email SDK for Node.js wrapping MailPort core, MIME, SMTP, and testing utilities",
+  "keywords": [
+    "email",
+    "mailer",
+    "smtp",
+    "mime",
+    "testing",
+    "mailport"
+  ],
+  "license": "MIT",
+  "homepage": "https://mailport.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mailport/mailport.git",
+    "directory": "packages/mailport"
+  },
+  "bugs": {
+    "url": "https://github.com/mailport/mailport/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.typecheck.json"
+  },
+  "dependencies": {
+    "@mailport/core": "workspace:*",
+    "@mailport/mime": "workspace:*",
+    "@mailport/smtp": "workspace:*",
+    "@mailport/testing": "workspace:*"
+  }
+}

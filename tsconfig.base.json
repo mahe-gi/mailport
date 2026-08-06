@@ -15,6 +15,7 @@
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "mailport": ["./packages/mailport/src/index.ts"],
       "@mailport/core": ["./packages/core/src/index.ts"],
       "@mailport/mime": ["./packages/mime/src/index.ts"],
       "@mailport/smtp": ["./packages/smtp/src/index.ts"]
