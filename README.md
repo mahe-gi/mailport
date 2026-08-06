@@ -1,39 +1,40 @@
 # MailPort
 
-> Developer-friendly, high-performance email SDK for Node.js.
+> Developer-friendly, type-safe, streaming email SDK for Node.js.
 
-MailPort is a modern, zero-dependency Node.js email SDK providing type-safe message construction, high-throughput streaming MIME building, and reliable SMTP transport.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![npm version](https://img.shields.io/npm/v/mailport.svg)](https://www.npmjs.com/package/mailport)
+[![Node.js CI](https://github.com/mahe-gi/mailport/actions/workflows/ci.yml/badge.svg)](https://github.com/mahe-gi/mailport/actions)
 
----
-
-## Packages
-
-The MailPort ecosystem consists of four modular packages:
-
-- **[`@mailport/core`](./packages/core)**: Core primitives, types, validation, error model, and mailer interface (Zero external dependencies).
-- **[`@mailport/mime`](./packages/mime)**: High-performance streaming MIME engine with Base64 and Quoted-Printable encoders.
-- **[`@mailport/smtp`](./packages/smtp)**: Reliable SMTP transport with STARTTLS, implicit TLS, and SASL authentication.
-- **[`@mailport/testing`](./packages/testing)**: In-memory transport and local testing utilities.
+MailPort is a modern email sending SDK built for Node.js 22+. It features zero-copy MIME stream generation, reliable single-connection SMTP transport with strict security defaults, and zero-network in-memory test utilities.
 
 ---
 
-## Installation
+## Quick Start
+
+### 1. Installation
+
+Install the unified umbrella package:
+
+```bash
+npm install mailport
+```
+
+Or install individual modular packages:
 
 ```bash
 npm install @mailport/core @mailport/smtp
+npm install --save-dev @mailport/testing
 ```
 
----
-
-## Quick Start Example
+### 2. Basic Example
 
 ```typescript
-import { createMailer } from '@mailport/core';
-import { smtp } from '@mailport/smtp';
+import { createMailer, smtp } from 'mailport';
 
 const mailer = createMailer({
   transport: smtp({
-    host: 'smtp.example.com',
+    host: process.env.SMTP_HOST!,
     port: 587,
     tls: 'starttls',
     auth: {
@@ -43,17 +44,65 @@ const mailer = createMailer({
   }),
 });
 
-await mailer.send({
+const result = await mailer.send({
   from: 'sender@example.com',
   to: 'recipient@example.com',
   subject: 'Hello from MailPort',
-  text: 'MailPort is working.',
+  text: 'MailPort is working cleanly.',
+});
+
+console.log('Result ID:', result.id);
+console.log('Accepted recipients:', result.accepted);
+```
+
+---
+
+## Workspace Packages
+
+| Package                                                                | Version | Description                                                      |
+| ---------------------------------------------------------------------- | ------- | ---------------------------------------------------------------- |
+| [`mailport`](https://www.npmjs.com/package/mailport)                   | `0.0.1` | Unified SDK re-exporting core, MIME, SMTP, and testing utilities |
+| [`@mailport/core`](https://www.npmjs.com/package/@mailport/core)       | `0.0.1` | Core mailer engine, types, address validation, error hierarchy   |
+| [`@mailport/mime`](https://www.npmjs.com/package/@mailport/mime)       | `0.0.1` | Zero-copy streaming MIME builder and encoders                    |
+| [`@mailport/smtp`](https://www.npmjs.com/package/@mailport/smtp)       | `0.0.1` | Reliable SMTP transport supporting STARTTLS & SASL               |
+| [`@mailport/testing`](https://www.npmjs.com/package/@mailport/testing) | `0.0.1` | Zero-network `InMemoryTransport` and `InMemoryInbox`             |
+
+---
+
+## Documentation & Web Resources
+
+- **Documentation Site**: [https://mailport-site.pages.dev](https://mailport-site.pages.dev)
+- **GitHub Repository**: [https://github.com/mahe-gi/mailport](https://github.com/mahe-gi/mailport)
+- **Issue Tracker**: [https://github.com/mahe-gi/mailport/issues](https://github.com/mahe-gi/mailport/issues)
+
+---
+
+## Testing Example
+
+```typescript
+import { describe, expect, it } from 'vitest';
+import { InMemoryTransport, createTestMailer } from '@mailport/testing';
+
+describe('Transactional Mailer', () => {
+  it('captures email in memory without network calls', async () => {
+    const transport = new InMemoryTransport();
+    const mailer = createTestMailer({ transport });
+
+    await mailer.send({
+      from: 'app@example.com',
+      to: 'user@example.com',
+      subject: 'Welcome',
+      text: 'Thanks for registering.',
+    });
+
+    expect(transport.inbox.count).toBe(1);
+    expect(transport.inbox.latest()?.to[0].address).toBe('user@example.com');
+  });
 });
 ```
 
 ---
 
-## System Requirements
+## License
 
-- **Node.js**: Minimum `22.0.0` (Recommended `24 LTS`)
-- **Module Format**: ESM-only (`"type": "module"`)
+Released under the [MIT License](LICENSE).

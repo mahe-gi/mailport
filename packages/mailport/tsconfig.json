@@ -2,7 +2,14 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "rootDir": "./src"
+    "rootDir": "./src",
+    "baseUrl": ".",
+    "paths": {
+      "@mailport/core": ["../core/dist/index.d.ts"],
+      "@mailport/mime": ["../mime/dist/index.d.ts"],
+      "@mailport/smtp": ["../smtp/dist/index.d.ts"],
+      "@mailport/testing": ["../testing/dist/index.d.ts"]
+    }
   },
   "include": ["src/**/*"]
 }

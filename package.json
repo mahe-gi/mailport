@@ -5,7 +5,7 @@
   "engines": {
     "node": ">=22.0.0"
   },
-  "homepage": "https://github.com/mahe-gi/mailport#readme",
+  "homepage": "https://mailport-site.pages.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mahe-gi/mailport.git"

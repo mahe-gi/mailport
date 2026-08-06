@@ -21,7 +21,7 @@ import { createMailer, smtp } from 'mailport';
 
 const mailer = createMailer({
   transport: smtp({
-    host: 'smtp.example.com',
+    host: process.env.SMTP_HOST!,
     port: 587,
     tls: 'starttls',
     auth: {
@@ -58,3 +58,12 @@ await mailer.send({
 
 console.log('Inbox count:', transport.inbox.count);
 ```
+
+---
+
+## Web Resources
+
+- **Documentation Site**: [https://mailport-site.pages.dev](https://mailport-site.pages.dev)
+- **GitHub Repository**: [https://github.com/mahe-gi/mailport](https://github.com/mahe-gi/mailport)
+- **Issue Tracker**: [https://github.com/mahe-gi/mailport/issues](https://github.com/mahe-gi/mailport/issues)
+- **License**: [MIT](https://github.com/mahe-gi/mailport/blob/main/LICENSE)
