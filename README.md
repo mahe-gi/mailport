@@ -6,7 +6,7 @@ MailPort is a modern, zero-dependency Node.js email SDK providing type-safe mess
 
 ---
 
-## Planned Packages
+## Packages
 
 The MailPort ecosystem consists of four modular packages:
 
@@ -17,7 +17,7 @@ The MailPort ecosystem consists of four modular packages:
 
 ---
 
-## Installation Example (Planned npm packages)
+## Installation
 
 ```bash
 npm install @mailport/core @mailport/smtp

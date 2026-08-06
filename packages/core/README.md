@@ -10,7 +10,7 @@ Part of the **MailPort** open-source email SDK ecosystem for Node.js.
 
 `@mailport/core` provides the foundational type definitions, runtime message validation, error hierarchy, and safe mailer engine for MailPort. It has **zero external runtime dependencies**.
 
-## Planned Installation
+## Installation
 
 ```bash
 npm install @mailport/core

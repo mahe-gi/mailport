@@ -10,7 +10,7 @@ Part of the **MailPort** open-source email SDK ecosystem for Node.js.
 
 `@mailport/smtp` provides a simple, high-performance, streaming SMTP transport for `@mailport/core`.
 
-## Planned Installation
+## Installation
 
 ```bash
 npm install @mailport/core @mailport/smtp

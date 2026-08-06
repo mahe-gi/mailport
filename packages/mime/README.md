@@ -10,7 +10,7 @@ Part of the **MailPort** open-source email SDK ecosystem for Node.js.
 
 `@mailport/mime` provides a high-throughput streaming MIME builder for `@mailport/core`.
 
-## Planned Installation
+## Installation
 
 ```bash
 npm install @mailport/core @mailport/mime
