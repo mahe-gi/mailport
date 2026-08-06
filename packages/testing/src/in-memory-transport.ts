@@ -111,17 +111,9 @@ export class InMemoryTransport implements MailTransport {
           }
         }
 
-        const status =
-          accepted.length > 0
-            ? rejected.length > 0
-              ? 'partially-accepted'
-              : 'accepted'
-            : 'rejected';
-
         this.#inbox.add(message);
         return {
           id: this.#idSource.generateId(),
-          status,
           accepted: Object.freeze(accepted),
           rejected: Object.freeze(rejected),
         };
@@ -136,7 +128,6 @@ export class InMemoryTransport implements MailTransport {
         this.#inbox.add(message);
         return {
           id: this.#idSource.generateId(),
-          status: 'accepted',
           accepted: Object.freeze(accepted),
           rejected: Object.freeze([]),
         };
