@@ -78,12 +78,12 @@ if (btnRunSim && simLogBox && simStatusBadge) {
         'info',
       );
       await sleep(250);
-      appendLog(`S: 220 smtp.mailport.dev ESMTP MailPort Ready`, 'smtp-in');
+      appendLog(`S: 220 smtp.mailport.pages.dev ESMTP MailPort Ready`, 'smtp-in');
       await sleep(200);
 
       appendLog(`C: EHLO localhost`, 'smtp-out');
       await sleep(200);
-      appendLog(`S: 250-smtp.mailport.dev Hello localhost`, 'smtp-in');
+      appendLog(`S: 250-smtp.mailport.pages.dev Hello localhost`, 'smtp-in');
       appendLog(`S: 250-STARTTLS`, 'smtp-in');
       appendLog(`S: 250 AUTH PLAIN LOGIN`, 'smtp-in');
       await sleep(250);
@@ -102,7 +102,7 @@ if (btnRunSim && simLogBox && simStatusBadge) {
 
         appendLog(`C: EHLO localhost`, 'smtp-out');
         await sleep(200);
-        appendLog(`S: 250 smtp.mailport.dev Hello post-TLS`, 'smtp-in');
+        appendLog(`S: 250 smtp.mailport.pages.dev Hello post-TLS`, 'smtp-in');
         await sleep(200);
       }
 
