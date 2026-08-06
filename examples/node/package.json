@@ -1,0 +1,15 @@
+{
+  "name": "@project-relay/example-node",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/basic.ts",
+    "build": "tsc",
+    "typecheck": "tsc -p tsconfig.typecheck.json"
+  },
+  "dependencies": {
+    "@project-relay/core": "workspace:*",
+    "@project-relay/testing": "workspace:*"
+  }
+}

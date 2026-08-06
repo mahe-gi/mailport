@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@project-relay/core": ["../../packages/core/src/index.ts"],
+      "@project-relay/testing": ["../../packages/testing/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}
