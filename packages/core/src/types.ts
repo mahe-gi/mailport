@@ -1,5 +1,5 @@
 /**
- * Core type definitions for Project Relay email SDK.
+ * Core type definitions for MailPort email SDK.
  */
 
 /**
@@ -232,7 +232,7 @@ export interface TransportResult<TRaw = unknown> {
 }
 
 /**
- * Contract for all Project Relay transports.
+ * Contract for all MailPort transports.
  */
 export interface MailTransport<TRaw = unknown> {
   readonly name: string;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { prepareMessage } from '@project-relay/core';
+import { prepareMessage } from '@mailport/core';
 import { createMimeMessage } from './mime-builder.js';
 import { DeterministicBoundarySource } from './types.js';
 

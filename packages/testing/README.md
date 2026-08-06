@@ -1,41 +1,23 @@
-# @project-relay/testing
+# @mailport/testing
 
-> Network-free test utilities, in-memory transport, and Vitest matchers for Project Relay.
+> Network-free test utilities, in-memory transport, and Vitest matchers for MailPort.
 
-Part of the **Project Relay** open-source email SDK ecosystem for Node.js.
+Part of the **MailPort** open-source email SDK ecosystem for Node.js.
+
+---
 
 ## Overview
 
-`@project-relay/testing` provides a zero-network `InMemoryTransport` and inspectable `InMemoryInbox` to test email sending logic locally in unit and integration test suites without mocking network sockets or third-party APIs.
+`@mailport/testing` provides a zero-network `InMemoryTransport` and inspectable `InMemoryInbox` to test email sending logic locally in unit and integration test suites without mocking network sockets or third-party APIs.
 
-## Features
+## Planned Installation
 
-- **Network-Free Transport**: `InMemoryTransport` captures all sent messages in an immutable inbox.
-- **Outcome Simulation**: Simulate successes, temporary failures, rate-limits, authentication errors, and partial rejections on demand.
-- **Vitest Matcher Subpath**: Importable matcher helper (`@project-relay/testing/matchers`) for Vitest assertions.
-
-## Usage
-
-```typescript
-import { InMemoryTransport, createTestMailer } from '@project-relay/testing';
-
-const transport = new InMemoryTransport();
-const mailer = createTestMailer(transport);
-
-await mailer.send({
-  to: 'test@example.com',
-  subject: 'Test Email',
-  text: 'Hello from test',
-});
-
-console.log(transport.inbox.count); // 1
-console.log(transport.inbox.latest()?.subject); // "Test Email"
+```bash
+npm install --save-dev @mailport/testing
 ```
 
-## Requirements
+## Basic Usage
 
-- Node.js >= 22.0.0
-
-## License
-
-MIT
+```typescript
+import { InMemoryTransport, createTestMailer } from '@mailport/testing';
+```

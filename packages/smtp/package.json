@@ -1,0 +1,32 @@
+{
+  "name": "@mailport/smtp",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "description": "Reliable streaming SMTP transport for MailPort",
+  "keywords": [
+    "email",
+    "smtp",
+    "transport",
+    "starttls",
+    "mailport"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.typecheck.json"
+  },
+  "dependencies": {
+    "@mailport/core": "workspace:*",
+    "@mailport/mime": "workspace:*"
+  }
+}

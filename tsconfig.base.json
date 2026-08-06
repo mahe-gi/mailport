@@ -3,16 +3,21 @@
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "lib": ["ES2022", "DOM"],
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
     "strict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "isolatedModules": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "isolatedModules": true,
-    "verbatimModuleSyntax": true,
     "baseUrl": ".",
     "paths": {
-      "@project-relay/core": ["./packages/core/src/index.ts"]
+      "@mailport/core": ["./packages/core/src/index.ts"],
+      "@mailport/mime": ["./packages/mime/src/index.ts"],
+      "@mailport/smtp": ["./packages/smtp/src/index.ts"]
     }
   }
 }

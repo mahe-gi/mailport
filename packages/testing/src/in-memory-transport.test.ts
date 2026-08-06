@@ -4,7 +4,7 @@ import {
   MailConnectionError,
   MailRateLimitError,
   MailUncertainError,
-} from '@project-relay/core';
+} from '@mailport/core';
 import { InMemoryTransport } from './in-memory-transport.js';
 import { createTestMailer } from './test-mailer.js';
 import { inboxHasMessage } from './matchers.js';

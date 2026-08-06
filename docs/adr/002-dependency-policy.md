@@ -10,7 +10,7 @@ Dependency bloat, supply-chain vulnerabilities, and version conflicts cause main
 
 ## Decision
 
-`@project-relay/core` must maintain zero third-party runtime dependencies. Any exception requires a formal ADR evaluating cost, security, and maintenance posture.
+`@mailport/core` must maintain zero third-party runtime dependencies. Any exception requires a formal ADR evaluating cost, security, and maintenance posture.
 
 ## Consequences
 

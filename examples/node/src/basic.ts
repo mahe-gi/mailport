@@ -1,8 +1,8 @@
-import { MailAuthError, MailError, Mailer } from '@project-relay/core';
-import { InMemoryTransport, createTestMailer } from '@project-relay/testing';
+import { MailAuthError, MailError, Mailer } from '@mailport/core';
+import { InMemoryTransport, createTestMailer } from '@mailport/testing';
 
 async function main(): Promise<void> {
-  console.log('Project Relay — Basic Node.js Example');
+  console.log('MailPort — Basic Node.js Example');
 
   // 1. Create transport and test mailer
   const transport = new InMemoryTransport();
@@ -11,13 +11,12 @@ async function main(): Promise<void> {
   // 2. Send email
   const result = await mailer.send({
     to: 'user@example.com',
-    subject: 'Hello from Project Relay',
+    subject: 'Hello from MailPort',
     text: 'This is a test message body.',
   });
 
   console.log('Send Result:', {
     id: result.id,
-    status: result.status,
     acceptedCount: result.accepted.length,
   });
 

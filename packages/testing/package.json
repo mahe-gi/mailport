@@ -1,15 +1,26 @@
 {
-  "name": "@project-relay/testing",
+  "name": "@mailport/testing",
   "version": "0.0.1",
-  "private": true,
   "type": "module",
-  "description": "Network-free test utilities, in-memory transport, and Vitest matchers for Project Relay",
-  "license": "MIT",
-  "engines": {
-    "node": ">=22.0.0"
-  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "description": "Network-free test utilities, in-memory transport, and Vitest matchers for MailPort",
+  "keywords": [
+    "email",
+    "testing",
+    "mock",
+    "vitest",
+    "mailport"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -20,18 +31,11 @@
       "import": "./dist/matchers.js"
     }
   },
-  "files": [
-    "dist",
-    "README.md",
-    "LICENSE"
-  ],
   "scripts": {
-    "build": "tsc",
-    "typecheck": "tsc -p tsconfig.typecheck.json",
-    "test": "vitest run"
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.typecheck.json"
   },
   "dependencies": {
-    "@project-relay/core": "workspace:*"
-  },
-  "sideEffects": false
+    "@mailport/core": "workspace:*"
+  }
 }

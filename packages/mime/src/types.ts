@@ -1,4 +1,4 @@
-import type { Clock, IdSource } from '@project-relay/core';
+import type { Clock, IdSource } from '@mailport/core';
 
 /**
  * Interface for generating unique, legal multipart boundary strings.

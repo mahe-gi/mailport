@@ -4,6 +4,7 @@
     { "path": "packages/core" },
     { "path": "packages/testing" },
     { "path": "packages/mime" },
+    { "path": "packages/smtp" },
     { "path": "examples/node" }
   ]
 }

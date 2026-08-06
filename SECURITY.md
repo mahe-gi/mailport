@@ -1,4 +1,4 @@
-# Security Policy
+# Security Policy for MailPort
 
 ## Supported Versions
 

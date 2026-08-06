@@ -10,7 +10,7 @@ Node.js 22+ fully supports ECMAScript Modules (ESM). Modern TypeScript ecosystem
 
 ## Decision
 
-Project Relay will target ESM-first (`"type": "module"`) using `NodeNext` module resolution. CommonJS will not be built in initial milestones.
+MailPort will target ESM-first (`"type": "module"`) using `NodeNext` module resolution. CommonJS will not be built in initial milestones.
 
 ## Consequences
 

@@ -20,6 +20,7 @@ export default tseslint.config(
           './packages/core/tsconfig.typecheck.json',
           './packages/testing/tsconfig.typecheck.json',
           './packages/mime/tsconfig.typecheck.json',
+          './packages/smtp/tsconfig.typecheck.json',
           './examples/node/tsconfig.typecheck.json',
         ],
         tsconfigRootDir: import.meta.dirname,

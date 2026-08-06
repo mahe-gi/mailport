@@ -1,4 +1,4 @@
-import type { Address } from '@project-relay/core';
+import type { Address } from '@mailport/core';
 
 /**
  * Checks for CR or LF injection in header strings.

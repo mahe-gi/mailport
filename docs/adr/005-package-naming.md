@@ -1,18 +1,12 @@
-# ADR 005: Package Naming and Monorepo Structure
+# 5. Package Naming Strategy
 
-## Status
+- Status: Superseded by [ADR-008](./008-package-renaming-mailport.md)
+- Date: 2026-08-06
 
-Accepted
+## Context & Problem Statement
 
-## Context
+Project Relay is an open-source package ecosystem. Until the final npm brand name was confirmed, workspace packages used `@project-relay/*` as a temporary internal scope.
 
-Project Relay is an open-source package ecosystem. Until the final npm brand name is confirmed, workspace packages need an internal namespace.
+## Update
 
-## Decision
-
-Use `@project-relay/*` as temporary internal package scope (`@project-relay/core`, `@project-relay/testing`, etc.). Root workspace remains private.
-
-## Consequences
-
-- Clean workspace organization.
-- Prevent accidental npm publication during development.
+The project has officially migrated to `MailPort` (`@mailport/*`). See [ADR 008](./008-package-renaming-mailport.md) for details.

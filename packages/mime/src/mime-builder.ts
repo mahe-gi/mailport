@@ -1,11 +1,6 @@
 import { createReadStream } from 'node:fs';
-import {
-  MailCancelledError,
-  MailContentError,
-  SystemClock,
-  SystemIdSource,
-} from '@project-relay/core';
-import type { Attachment, PreparedMessage } from '@project-relay/core';
+import { MailCancelledError, MailContentError, SystemClock, SystemIdSource } from '@mailport/core';
+import type { Attachment, PreparedMessage } from '@mailport/core';
 import { Base64StreamEncoder } from './base64.js';
 import { lookupContentType } from './content-type.js';
 import {

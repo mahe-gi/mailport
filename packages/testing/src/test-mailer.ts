@@ -1,5 +1,5 @@
-import { createMailer } from '@project-relay/core';
-import type { Mailer, MailerOptions } from '@project-relay/core';
+import { createMailer } from '@mailport/core';
+import type { Mailer, MailerOptions } from '@mailport/core';
 import { InMemoryTransport } from './in-memory-transport.js';
 import type { InMemoryTransportOptions } from './in-memory-transport.js';
 

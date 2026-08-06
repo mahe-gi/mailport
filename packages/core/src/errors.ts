@@ -1,7 +1,7 @@
 import type { DeliveryState, ErrorCategory, MailErrorShape } from './types.js';
 
 /**
- * Base class for all Project Relay errors.
+ * Base class for all MailPort errors.
  */
 export class MailError extends Error implements MailErrorShape {
   readonly code: string;

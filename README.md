@@ -1,45 +1,59 @@
-# Project Relay
+# MailPort
 
-> Modern, TypeScript-first email SDK for Node.js.
+> Developer-friendly, high-performance email SDK for Node.js.
 
-Project Relay provides one small, consistent, transport-neutral API across SMTP and email API providers while making configuration, typed errors, testing, observability, and migrations substantially easier for developers.
+MailPort is a modern, zero-dependency Node.js email SDK providing type-safe message construction, high-throughput streaming MIME building, and reliable SMTP transport.
 
-**Current Status**: Developer Preview (Milestone 2 — Streaming MIME Pipeline Complete)
+---
 
-## Packages
+## Planned Packages
 
-- [`@project-relay/core`](./packages/core) — Core types, validation, errors, mailer engine.
-- [`@project-relay/testing`](./packages/testing) — Network-free `InMemoryTransport` and test helpers.
-- [`@project-relay/mime`](./packages/mime) — Standards-compliant streaming MIME generator (`AsyncIterable<Uint8Array>`).
+The MailPort ecosystem consists of four modular packages:
 
-## Quick Start
+- **[`@mailport/core`](./packages/core)**: Core primitives, types, validation, error model, and mailer interface (Zero external dependencies).
+- **[`@mailport/mime`](./packages/mime)**: High-performance streaming MIME engine with Base64 and Quoted-Printable encoders.
+- **[`@mailport/smtp`](./packages/smtp)**: Reliable SMTP transport with STARTTLS, implicit TLS, and SASL authentication.
+- **[`@mailport/testing`](./packages/testing)**: In-memory transport and local testing utilities.
 
-```typescript
-import { prepareMessage } from '@project-relay/core';
-import { createMimeMessage } from '@project-relay/mime';
+---
 
-const message = prepareMessage(
-  {
-    to: 'user@example.com',
-    subject: 'Welcome to Project Relay',
-    text: 'Hello world!',
-    html: '<h1>Hello world!</h1>',
-  },
-  { from: 'Acme Support <support@acme.com>' },
-);
+## Installation Example (Planned npm packages)
 
-const mimeStream = createMimeMessage(message);
-
-for await (const chunk of mimeStream) {
-  // Process Uint8Array chunk
-}
+```bash
+npm install @mailport/core @mailport/smtp
 ```
 
-## Requirements
+---
 
-- Node.js >= 22.0.0
-- pnpm >= 9.0.0
+## Quick Start Example
 
-## License
+```typescript
+import { createMailer } from '@mailport/core';
+import { smtp } from '@mailport/smtp';
 
-MIT
+const mailer = createMailer({
+  transport: smtp({
+    host: 'smtp.example.com',
+    port: 587,
+    tls: 'starttls',
+    auth: {
+      user: process.env.SMTP_USER!,
+      pass: process.env.SMTP_PASSWORD!,
+    },
+  }),
+});
+
+await mailer.send({
+  from: 'sender@example.com',
+  to: 'recipient@example.com',
+  subject: 'Hello from MailPort',
+  text: 'MailPort is working.',
+});
+```
+
+---
+
+## System Requirements
+
+- **Node.js**: Minimum `22.0.0` (Recommended `24 LTS`)
+- **Module Format**: ESM-only (`"type": "module"`)

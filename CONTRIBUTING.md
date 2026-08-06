@@ -1,6 +1,6 @@
-# Contributing to Project Relay
+# Contributing to MailPort
 
-Thank you for your interest in contributing!
+Thank you for your interest in contributing to MailPort!
 
 ## Development Setup
 

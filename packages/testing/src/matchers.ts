@@ -1,4 +1,4 @@
-import type { Address, PreparedMessage } from '@project-relay/core';
+import type { Address, PreparedMessage } from '@mailport/core';
 import type { Inbox } from './inbox.js';
 
 export interface MatchCriteria {

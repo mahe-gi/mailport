@@ -43,10 +43,10 @@ importers:
 
   examples/node:
     dependencies:
-      '@project-relay/core':
+      '@mailport/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@project-relay/testing':
+      '@mailport/testing':
         specifier: workspace:*
         version: link:../../packages/testing
 
@@ -54,13 +54,22 @@ importers:
 
   packages/mime:
     dependencies:
-      '@project-relay/core':
+      '@mailport/core':
         specifier: workspace:*
         version: link:../core
 
+  packages/smtp:
+    dependencies:
+      '@mailport/core':
+        specifier: workspace:*
+        version: link:../core
+      '@mailport/mime':
+        specifier: workspace:*
+        version: link:../mime
+
   packages/testing:
     dependencies:
-      '@project-relay/core':
+      '@mailport/core':
         specifier: workspace:*
         version: link:../core
 

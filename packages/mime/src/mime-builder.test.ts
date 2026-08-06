@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { simpleParser } from 'mailparser';
 import { describe, expect, it } from 'vitest';
-import { prepareMessage } from '@project-relay/core';
+import { prepareMessage } from '@mailport/core';
 import { createMimeMessage } from './mime-builder.js';
 import { DeterministicBoundarySource, SystemBoundarySource } from './types.js';
 
