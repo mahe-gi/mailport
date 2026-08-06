@@ -5,13 +5,13 @@
   "engines": {
     "node": ">=22.0.0"
   },
-  "homepage": "https://mailport.pages.dev",
+  "homepage": "https://github.com/mahe-gi/mailport#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mailport/mailport.git"
+    "url": "git+https://github.com/mahe-gi/mailport.git"
   },
   "bugs": {
-    "url": "https://github.com/mailport/mailport/issues"
+    "url": "https://github.com/mahe-gi/mailport/issues"
   },
   "scripts": {
     "build": "tsc --build --clean && tsc --build",

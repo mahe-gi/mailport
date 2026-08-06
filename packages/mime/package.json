@@ -13,14 +13,14 @@
     "mailport"
   ],
   "license": "MIT",
-  "homepage": "https://mailport.pages.dev",
+  "homepage": "https://github.com/mahe-gi/mailport#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mailport/mailport.git",
+    "url": "git+https://github.com/mahe-gi/mailport.git",
     "directory": "packages/mime"
   },
   "bugs": {
-    "url": "https://github.com/mailport/mailport/issues"
+    "url": "https://github.com/mahe-gi/mailport/issues"
   },
   "publishConfig": {
     "access": "public"
