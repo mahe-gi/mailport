@@ -3,18 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Performance Benchmarks & Memory Metrics – MailPort</title>
+    <title>Performance Benchmarks & Memory Metrics – MailPort (v0.0.3)</title>
     <meta
       name="description"
       content="Empirical performance benchmarks and memory usage profiling for MailPort MIME streaming across 10 MB, 100 MB, and 500 MB attachment streams."
     />
     <link rel="canonical" href="https://mailport-site.pages.dev/benchmarks" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../src/style.css" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mailport-site.pages.dev/benchmarks" />
-    <meta property="og:title" content="Performance Benchmarks & Memory Metrics – MailPort" />
+    <meta
+      property="og:title"
+      content="Performance Benchmarks & Memory Metrics – MailPort (v0.0.3)"
+    />
     <meta
       property="og:description"
       content="Empirical performance benchmarks and memory usage profiling for MailPort MIME streaming across 10 MB, 100 MB, and 500 MB attachment streams."
@@ -27,7 +36,10 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://mailport-site.pages.dev/benchmarks" />
-    <meta name="twitter:title" content="Performance Benchmarks & Memory Metrics – MailPort" />
+    <meta
+      name="twitter:title"
+      content="Performance Benchmarks & Memory Metrics – MailPort (v0.0.3)"
+    />
     <meta
       name="twitter:description"
       content="Empirical performance benchmarks and memory usage profiling for MailPort MIME streaming across 10 MB, 100 MB, and 500 MB attachment streams."
@@ -35,105 +47,154 @@
     <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
   </head>
   <body>
-    <header class="navbar">
-      <div class="nav-container">
-        <a href="/" class="brand">
-          <span class="brand-text">MailPort</span>
-          <span class="badge">v0.0.3</span>
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <a href="/" class="brand" aria-label="MailPort Home">
+          <span class="brand-title">MAILPORT</span>
+          <span class="brand-version">[0.0.3]</span>
         </a>
-        <nav class="nav-links">
-          <a href="/docs/getting-started" class="nav-link">Getting Started</a>
-          <a href="/docs/smtp" class="nav-link">SMTP</a>
-          <a href="/docs/testing" class="nav-link">Testing</a>
-          <a href="/compare/nodemailer" class="nav-link">Compare</a>
-          <a href="/benchmarks" class="nav-link">Benchmarks</a>
+        <nav class="nav-menu" aria-label="Primary Navigation">
+          <a href="/" class="nav-item">OVERVIEW</a>
+          <a href="/docs/getting-started" class="nav-item">DOCS</a>
+          <a href="/guides/express-email" class="nav-item">GUIDES</a>
+          <a href="/benchmarks" class="nav-item active">BENCHMARKS</a>
+          <a href="/compare/nodemailer" class="nav-item">COMPARE</a>
+          <a href="/playground" class="nav-item">PLAYGROUND</a>
         </nav>
+        <div class="header-actions">
+          <a
+            href="https://www.npmjs.com/package/mailport"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-badge"
+            >NPM V0.0.3</a
+          >
+          <a
+            href="https://github.com/mahe-gi/mailport"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-minimal"
+            >GITHUB</a
+          >
+        </div>
       </div>
     </header>
 
-    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
-      <h1>Performance Benchmarks & Memory Metrics</h1>
-      <p style="color: var(--muted); font-size: 1.1rem; margin-bottom: 1rem">
+    <main class="container" style="padding-top: 4rem; padding-bottom: 4rem">
+      <div class="section-meta-head">
+        <span class="meta-tag">[BENCHMARKS &amp; SAMPLING]</span>
+        <h2>PERFORMANCE BENCHMARKS &amp; MEMORY METRICS</h2>
+      </div>
+
+      <p
+        style="
+          color: var(--text-secondary);
+          font-size: 1.1rem;
+          margin-bottom: 2rem;
+          max-width: 760px;
+        "
+      >
         Empirical memory deltas (heapUsed, RSS, ArrayBuffers) measured across 3 passes per payload
         size.
       </p>
 
       <div
         style="
-          background: var(--surface);
-          border: 1px solid var(--border);
-          padding: 1rem 1.5rem;
-          border-radius: 6px;
-          margin-bottom: 2rem;
+          background: var(--bg-card);
+          border: 1px solid var(--border-hairline);
+          padding: 1.5rem;
+          border-radius: 2px;
+          margin-bottom: 3rem;
           font-size: 0.9rem;
-          color: var(--muted);
+          color: var(--text-secondary);
         "
       >
-        <strong>Conclusion:</strong> The measurements support sublinear memory growth and
-        demonstrate that MailPort does not buffer the complete attachment in memory under the tested
-        conditions.<br /><br />
-        <em
+        <strong style="color: var(--text-primary)">Analytical Conclusion:</strong> The measurements
+        support sublinear memory growth and demonstrate that MailPort does not buffer the complete
+        attachment in memory under the tested conditions.<br /><br />
+        <em style="color: var(--text-muted)"
           >Note: Throughput figures represent local synthetic loopback stream processing. Real-world
           SMTP delivery speed depends on remote server socket capacity and network latency.</em
         >
       </div>
 
-      <h2>Multi-Run Streaming MIME Benchmark</h2>
-      <div class="table-wrapper" style="margin-bottom: 3rem">
-        <table class="packages-table">
+      <h3 class="panel-title mb-md">MULTI-PASS STREAMING MIME BENCHMARK</h3>
+      <div style="overflow-x: auto; margin-bottom: 3rem; border: 1px solid var(--border-hairline)">
+        <table class="minimal-table">
           <thead>
             <tr>
-              <th>Target Payload</th>
-              <th>Emitted Payload</th>
-              <th>Median Throughput</th>
-              <th>Median Heap Δ</th>
-              <th>Worst Heap Δ</th>
-              <th>Median RSS Δ</th>
-              <th>Median ArrayBuffer Δ</th>
+              <th>TARGET PAYLOAD</th>
+              <th>EMITTED PAYLOAD</th>
+              <th>MEDIAN THROUGHPUT</th>
+              <th>MEDIAN HEAP Δ</th>
+              <th>WORST HEAP Δ</th>
+              <th>MEDIAN RSS Δ</th>
+              <th>MEDIAN ARRAYBUFFER Δ</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>10 MB</strong></td>
               <td>13.7 MB</td>
-              <td><strong>418.3 MB/s</strong></td>
-              <td>14.9 MB</td>
-              <td>19.3 MB</td>
-              <td>19.1 MB</td>
-              <td>13.6 MB</td>
+              <td><strong style="color: var(--accent-glow)">540.1 MB/s</strong></td>
+              <td>15.7 MB</td>
+              <td>17.8 MB</td>
+              <td>14.6 MB</td>
+              <td>10.8 MB</td>
             </tr>
             <tr>
               <td><strong>100 MB</strong></td>
               <td>136.8 MB</td>
-              <td><strong>582.7 MB/s</strong></td>
-              <td>47.7 MB</td>
+              <td><strong style="color: var(--accent-glow)">589.4 MB/s</strong></td>
+              <td>48.1 MB</td>
               <td>74.6 MB</td>
-              <td>79.3 MB</td>
-              <td>32.5 MB</td>
+              <td>68.2 MB</td>
+              <td>34.9 MB</td>
             </tr>
             <tr>
               <td><strong>500 MB</strong></td>
               <td>684.2 MB</td>
-              <td><strong>614.7 MB/s</strong></td>
+              <td><strong style="color: var(--accent-glow)">597.6 MB/s</strong></td>
               <td>74.6 MB</td>
               <td>74.6 MB</td>
-              <td>69.5 MB</td>
+              <td>70.7 MB</td>
               <td>49.7 MB</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Benchmark Environment</h2>
-      <ul>
-        <li><strong>Node.js:</strong> v24.18.0 (with <code>--expose-gc</code>)</li>
-        <li><strong>OS / Architecture:</strong> macOS (Darwin ARM64)</li>
-        <li><strong>Command:</strong> <code>pnpm benchmark:mime</code></li>
-      </ul>
+      <h3 class="panel-title mb-md">BENCHMARK ENVIRONMENT &amp; METHODOLOGY</h3>
+      <div class="panel-box" style="margin-bottom: 2rem">
+        <ul
+          style="
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            line-height: 1.8;
+            list-style: none;
+          "
+        >
+          <li>• <strong>Node.js:</strong> v24.18.0 (with <code>--expose-gc</code>)</li>
+          <li>• <strong>OS / Architecture:</strong> macOS (Darwin ARM64)</li>
+          <li>
+            • <strong>Sampling Protocol:</strong> Pre-run garbage collection baseline comparison
+            over 3 passes per size
+          </li>
+          <li>
+            • <strong>Command:</strong>
+            <code>node --expose-gc --import tsx packages/mime/src/benchmark.ts</code>
+          </li>
+        </ul>
+      </div>
     </main>
 
-    <footer class="footer">
-      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-bottom-line">
+          <span>&copy; 2026 MAILPORT CONTRIBUTORS. ALL RIGHTS RESERVED.</span>
+        </div>
+      </div>
     </footer>
   </body>
 </html>

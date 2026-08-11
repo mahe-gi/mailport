@@ -1,4 +1,4 @@
-// Copy button & install pill feedback handlers with toast notification
+// Toast notification helper
 function showToast(message: string): void {
   const existingToast = document.querySelector('.toast');
   if (existingToast) existingToast.remove();
@@ -13,182 +13,223 @@ function showToast(message: string): void {
   }, 2500);
 }
 
-const copyBtn1 = document.getElementById('copy-btn-1');
-if (copyBtn1) {
-  copyBtn1.addEventListener('click', (): void => {
-    navigator.clipboard.writeText('pnpm add mailport');
-    copyBtn1.innerText = 'Copied!';
-    showToast('Copied "pnpm add mailport" to clipboard');
-    setTimeout((): void => {
-      copyBtn1.innerText = 'Copy';
+// 1. Installer Package Tab Selector (PNPM, NPM, YARN, BUN)
+const pkgTabs = document.querySelectorAll<HTMLButtonElement>('.pkg-tab');
+const installCmdText = document.getElementById('install-command-text');
+const heroCopyBtn = document.getElementById('hero-copy-btn');
+
+pkgTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    pkgTabs.forEach((t) => t.classList.remove('active'));
+    tab.classList.add('active');
+    const cmd = tab.getAttribute('data-cmd') || 'pnpm add mailport';
+    if (installCmdText) {
+      installCmdText.innerText = cmd;
+    }
+  });
+});
+
+if (heroCopyBtn) {
+  heroCopyBtn.addEventListener('click', () => {
+    const textToCopy = installCmdText?.innerText.trim() || 'pnpm add mailport';
+    navigator.clipboard.writeText(textToCopy);
+    heroCopyBtn.innerText = 'COPIED!';
+    showToast(`Copied "${textToCopy}" to clipboard`);
+    setTimeout(() => {
+      heroCopyBtn.innerText = 'COPY COMMAND';
     }, 2000);
   });
 }
 
-// Copy Install Pills
-const installPills = document.querySelectorAll<HTMLElement>('.install-pill');
-installPills.forEach((pill): void => {
-  pill.addEventListener('click', (): void => {
-    const textToCopy = pill.getAttribute('data-copy') || pill.innerText.trim();
-    navigator.clipboard.writeText(textToCopy);
-    showToast(`Copied "${textToCopy}" to clipboard`);
+// 2. Documentation Tab Buttons (.doc-tab-btn -> .doc-pane)
+const docTabBtns = document.querySelectorAll<HTMLButtonElement>('.doc-tab-btn');
+const docPanes = document.querySelectorAll<HTMLDivElement>('.doc-pane');
+
+docTabBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const docId = btn.getAttribute('data-doc');
+    docTabBtns.forEach((b) => b.classList.remove('active'));
+    docPanes.forEach((p) => p.classList.remove('active'));
+
+    btn.classList.add('active');
+    if (docId) {
+      document.getElementById(`doc-${docId}`)?.classList.add('active');
+    }
   });
 });
 
-// Documentation Sidebar Tab Navigation
-const sideBtns = document.querySelectorAll<HTMLButtonElement>('.side-btn');
-const docPanes = document.querySelectorAll<HTMLDivElement>('.doc-pane');
+// Copy snippet buttons inside doc panes
+const copySnippetBtns = document.querySelectorAll<HTMLButtonElement>('.copy-snippet-btn');
+copySnippetBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const pane = btn.closest('.doc-pane');
+    const code = pane?.querySelector('code')?.innerText || '';
+    if (code) {
+      navigator.clipboard.writeText(code);
+      btn.innerText = 'COPIED!';
+      showToast('Copied TypeScript code snippet');
+      setTimeout(() => {
+        btn.innerText = 'COPY SNIPPET';
+      }, 2000);
+    }
+  });
+});
 
-sideBtns.forEach((btn): void => {
-  btn.addEventListener('click', (): void => {
-    const targetId = btn.getAttribute('data-target');
+// 3. Interactive Playground Console Tabs (.console-tab -> .console-pane)
+const consoleTabs = document.querySelectorAll<HTMLButtonElement>('.console-tab');
+const consolePanes = document.querySelectorAll<HTMLDivElement>('.console-pane');
 
-    sideBtns.forEach((b): void => b.classList.remove('active'));
-    docPanes.forEach((p): void => p.classList.remove('active'));
+consoleTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const targetId = tab.getAttribute('data-target');
+    consoleTabs.forEach((t) => t.classList.remove('active'));
+    consolePanes.forEach((p) => p.classList.remove('active'));
 
-    btn.classList.add('active');
+    tab.classList.add('active');
     if (targetId) {
       document.getElementById(targetId)?.classList.add('active');
     }
   });
 });
 
-// Interactive Browser MIME Stream Simulator
-const simFrom = document.getElementById('sim-from') as HTMLInputElement | null;
-const simTo = document.getElementById('sim-to') as HTMLInputElement | null;
-const simSubject = document.getElementById('sim-subject') as HTMLInputElement | null;
-const simBody = document.getElementById('sim-body') as HTMLTextAreaElement | null;
-const simAttachment = document.getElementById('sim-attachment') as HTMLSelectElement | null;
-const btnGenerate = document.getElementById('btn-generate');
-const btnShare = document.getElementById('btn-share');
-const btnReset = document.getElementById('btn-reset');
-const outputBox = document.getElementById('stream-output');
-const statChunks = document.getElementById('stat-chunks');
-const statBytes = document.getElementById('stat-bytes');
-const statDuration = document.getElementById('stat-duration');
+// Playground Simulator Logic
+const pgFrom = document.getElementById('pg-from') as HTMLInputElement | null;
+const pgTo = document.getElementById('pg-to') as HTMLInputElement | null;
+const pgCc = document.getElementById('pg-cc') as HTMLInputElement | null;
+const pgBcc = document.getElementById('pg-bcc') as HTMLInputElement | null;
+const pgSubject = document.getElementById('pg-subject') as HTMLInputElement | null;
+const pgText = document.getElementById('pg-text') as HTMLTextAreaElement | null;
+const pgHtml = document.getElementById('pg-html') as HTMLTextAreaElement | null;
+const pgAttachmentToggle = document.getElementById(
+  'pg-attachment-toggle',
+) as HTMLInputElement | null;
+const pgOutcome = document.getElementById('pg-outcome') as HTMLSelectElement | null;
+const pgRunBtn = document.getElementById('pg-run-btn');
 
-if (btnGenerate && outputBox) {
-  btnGenerate.addEventListener('click', async () => {
-    const fromVal = simFrom?.value || 'sender@example.com';
-    const toVal = simTo?.value || 'recipient@example.com';
-    const subjectVal = simSubject?.value || 'Test Subject';
-    const bodyVal = simBody?.value || 'Hello from MailPort Playground!';
-    const attachmentVal = simAttachment?.value || 'none';
+const mimeOutputCode = document.getElementById('mime-output-code');
+const inboxOutputCode = document.getElementById('inbox-output-code');
+const tsCodeOutput = document.getElementById('ts-code-output');
 
-    outputBox.textContent = 'Generating MIME stream...\n';
-
-    const startTime = performance.now();
-    let totalBytes = 0;
-    let chunkCount = 0;
+if (pgRunBtn) {
+  pgRunBtn.addEventListener('click', async () => {
+    const fromVal = pgFrom?.value || 'sender@example.com';
+    const toVal = pgTo?.value || 'recipient@example.com';
+    const bccVal = pgBcc?.value || '';
+    const subjectVal = pgSubject?.value || 'Welcome to MailPort';
+    const textVal = pgText?.value || 'Hello from MailPort!';
+    const htmlVal = pgHtml?.value || '';
+    const hasAtt = pgAttachmentToggle?.checked ?? true;
+    const outcomeVal = pgOutcome?.value || 'success';
 
     const boundary = '----=_Part_MailPort_' + Math.random().toString(36).substring(2, 10);
     const dateStr = new Date().toUTCString();
     const msgId = `<${Math.random().toString(36).substring(2, 12)}@relay.internal>`;
 
-    // Build MIME lines chunk array
-    const chunks: string[] = [];
-
-    // 1. Top headers
-    const topHeaders = [
+    // Generate MIME Output
+    const mimeLines = [
       `Date: ${dateStr}`,
       `Message-ID: ${msgId}`,
       `From: ${fromVal}`,
       `To: ${toVal}`,
-      `Subject: ${subjectVal}`,
-      'MIME-Version: 1.0',
     ];
+    if (pgCc?.value) mimeLines.push(`Cc: ${pgCc.value}`);
+    mimeLines.push(`Subject: ${subjectVal}`);
+    mimeLines.push('MIME-Version: 1.0');
 
-    if (attachmentVal !== 'none') {
-      topHeaders.push(`Content-Type: multipart/mixed; boundary="${boundary}"`);
-    } else {
-      topHeaders.push('Content-Type: text/plain; charset=utf-8');
-      topHeaders.push('Content-Transfer-Encoding: quoted-printable');
-    }
-
-    chunks.push(topHeaders.join('\r\n') + '\r\n\r\n');
-
-    if (attachmentVal !== 'none') {
-      chunks.push(`--${boundary}\r\n`);
-      chunks.push('Content-Type: text/plain; charset=utf-8\r\n');
-      chunks.push('Content-Transfer-Encoding: quoted-printable\r\n\r\n');
-      chunks.push(bodyVal + '\r\n');
-
-      chunks.push(`\r\n--${boundary}\r\n`);
-      chunks.push(
-        `Content-Type: application/octet-stream; filename="sample_${attachmentVal}.bin"\r\n`,
-      );
-      chunks.push('Content-Transfer-Encoding: base64\r\n');
-      chunks.push(
-        'Content-Disposition: attachment; filename="sample_' + attachmentVal + '.bin"\r\n\r\n',
-      );
-
-      // Simulate attachment chunk streaming
-      const targetMb = parseInt(attachmentVal.replace('mb', ''), 10) || 1;
-      const fakeChunkBase64 =
-        'SGVsbG8gTWFpbFBvcnQgU3RyZWFtaW5nIEF0dGFjaG1lbnQgQ2h1bmsgaW4gQmFzZTY0Cg==\r\n';
-
-      for (let i = 0; i < Math.min(10, targetMb * 2); i++) {
-        chunks.push(fakeChunkBase64);
+    if (hasAtt) {
+      mimeLines.push(`Content-Type: multipart/mixed; boundary="${boundary}"\r\n`);
+      mimeLines.push(`--${boundary}`);
+      mimeLines.push('Content-Type: text/plain; charset=utf-8');
+      mimeLines.push('Content-Transfer-Encoding: quoted-printable\r\n');
+      mimeLines.push(textVal);
+      if (htmlVal) {
+        mimeLines.push(`\r\n--${boundary}`);
+        mimeLines.push('Content-Type: text/html; charset=utf-8');
+        mimeLines.push('Content-Transfer-Encoding: quoted-printable\r\n');
+        mimeLines.push(htmlVal);
       }
-      if (targetMb > 5) {
-        chunks.push(
-          `[... ${targetMb} MB stream continuation chunks omitted in browser preview ...]\r\n`,
-        );
-      }
-
-      chunks.push(`\r\n--${boundary}--\r\n`);
+      mimeLines.push(`\r\n--${boundary}`);
+      mimeLines.push('Content-Type: application/pdf; name="sample.pdf"');
+      mimeLines.push('Content-Transfer-Encoding: base64');
+      mimeLines.push('Content-Disposition: attachment; filename="sample.pdf"\r\n');
+      mimeLines.push('JVBERi0xLjQKJ... [128 KB Streamed Chunk Data Base64]');
+      mimeLines.push(`--${boundary}--`);
     } else {
-      chunks.push(bodyVal + '\r\n');
+      mimeLines.push('Content-Type: text/plain; charset=utf-8');
+      mimeLines.push('Content-Transfer-Encoding: quoted-printable\r\n');
+      mimeLines.push(textVal);
     }
 
-    outputBox.textContent = '';
-    const encoder = new TextEncoder();
+    if (mimeOutputCode) mimeOutputCode.textContent = mimeLines.join('\n');
 
-    for (const chunk of chunks) {
-      await new Promise((resolve) => setTimeout(resolve, 15)); // Smooth micro-animation
-      outputBox.textContent += chunk;
-      const bytes = encoder.encode(chunk).length;
-      totalBytes += bytes;
-      chunkCount++;
+    // Generate Inbox Snapshot JSON
+    const inboxSnapshot = {
+      id: msgId,
+      status: outcomeVal === 'success' ? 'accepted' : 'rejected',
+      from: fromVal,
+      to: [toVal],
+      cc: pgCc?.value ? [pgCc.value] : [],
+      bcc: bccVal ? [bccVal] : [],
+      subject: subjectVal,
+      text: textVal,
+      html: htmlVal || undefined,
+      attachmentsCount: hasAtt ? 1 : 0,
+      deliveredAt: new Date().toISOString(),
+    };
+    if (inboxOutputCode) inboxOutputCode.textContent = JSON.stringify(inboxSnapshot, null, 2);
 
-      if (statChunks) statChunks.textContent = `Chunks: ${chunkCount}`;
-      if (statBytes) statBytes.textContent = `Bytes: ${(totalBytes / 1024).toFixed(2)} KB`;
-      if (statDuration)
-        statDuration.textContent = `Duration: ${(performance.now() - startTime).toFixed(1)} ms`;
-      outputBox.scrollTop = outputBox.scrollHeight;
-    }
+    // Generate TS Executable Code
+    const tsCode = `import { createMailer, smtp } from 'mailport';
+
+const mailer = createMailer({
+  transport: smtp({ host: 'smtp.example.com' }),
+});
+
+const result = await mailer.send({
+  from: ${JSON.stringify(fromVal)},
+  to: ${JSON.stringify(toVal)},
+  ${pgCc?.value ? `cc: ${JSON.stringify(pgCc.value)},` : ''}
+  ${bccVal ? `bcc: ${JSON.stringify(bccVal)},` : ''}
+  subject: ${JSON.stringify(subjectVal)},
+  text: ${JSON.stringify(textVal)},
+  ${htmlVal ? `html: ${JSON.stringify(htmlVal)},` : ''}
+  ${hasAtt ? `attachments: [{ filename: 'sample.pdf', path: './sample.pdf' }]` : ''}
+});`;
+    if (tsCodeOutput) tsCodeOutput.textContent = tsCode;
+
+    showToast('Simulation executed successfully!');
   });
 }
 
-// Reset button handler
-if (btnReset) {
-  btnReset.addEventListener('click', () => {
-    if (simFrom) simFrom.value = 'sender@example.com';
-    if (simTo) simTo.value = 'recipient@example.com';
-    if (simSubject) simSubject.value = 'Hello from MailPort';
-    if (simBody) simBody.value = 'Testing bounded-memory MIME streaming.';
-    if (simAttachment) simAttachment.value = 'none';
-    if (outputBox)
-      outputBox.textContent = 'Click "Generate MIME Stream" to test browser simulator.';
-    if (statChunks) statChunks.textContent = 'Chunks: 0';
-    if (statBytes) statBytes.textContent = 'Bytes: 0 KB';
-    if (statDuration) statDuration.textContent = 'Duration: 0 ms';
+// Copy buttons inside console panes
+const copyMimeBtn = document.getElementById('copy-mime-btn');
+const copyInboxBtn = document.getElementById('copy-inbox-btn');
+const copyCodeBtn = document.getElementById('copy-code-btn');
+
+if (copyMimeBtn && mimeOutputCode) {
+  copyMimeBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(mimeOutputCode.textContent || '');
+    showToast('Copied MIME Stream output');
+  });
+}
+if (copyInboxBtn && inboxOutputCode) {
+  copyInboxBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(inboxOutputCode.textContent || '');
+    showToast('Copied Inbox JSON snapshot');
+  });
+}
+if (copyCodeBtn && tsCodeOutput) {
+  copyCodeBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(tsCodeOutput.textContent || '');
+    showToast('Copied TypeScript executable code');
   });
 }
 
-// Share Playground Link handler
-if (btnShare) {
-  btnShare.addEventListener('click', () => {
-    const params = new URLSearchParams({
-      subject: simSubject?.value || '',
-      att: simAttachment?.value || 'none',
-    });
-    const shareUrl = `${window.location.origin}${window.location.pathname}#playground?${params.toString()}`;
-    navigator.clipboard.writeText(shareUrl);
-    btnShare.innerText = 'Link Copied!';
-    showToast('Playground configuration URL copied');
-    setTimeout(() => {
-      btnShare.innerText = 'Share Link';
-    }, 2000);
+// Mobile Nav Toggle Menu
+const mobileToggleBtn = document.getElementById('mobile-toggle-btn');
+const navLinksMenu = document.getElementById('nav-links-menu');
+if (mobileToggleBtn && navLinksMenu) {
+  mobileToggleBtn.addEventListener('click', () => {
+    navLinksMenu.classList.toggle('open');
   });
 }
