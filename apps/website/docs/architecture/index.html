@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monorepo & System Architecture – MailPort</title>
+    <meta
+      name="description"
+      content="Explore MailPort monorepo design, package boundaries, AsyncIterable streaming pipeline, and ADR decisions."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/docs/architecture" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/docs/architecture" />
+    <meta property="og:title" content="Monorepo & System Architecture – MailPort" />
+    <meta
+      property="og:description"
+      content="Explore MailPort monorepo design, package boundaries, AsyncIterable streaming pipeline, and ADR decisions."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/docs/architecture" />
+    <meta name="twitter:title" content="Monorepo & System Architecture – MailPort" />
+    <meta
+      name="twitter:description"
+      content="Explore MailPort monorepo design, package boundaries, AsyncIterable streaming pipeline, and ADR decisions."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Getting Started</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/compare/nodemailer" class="nav-link">Compare</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>System & Package Architecture</h1>
+      <p style="color: var(--muted); font-size: 1.1rem">
+        MailPort is architected as a modular TypeScript monorepo with clean separation of concerns.
+      </p>
+
+      <h2>Package Boundaries</h2>
+      <ul>
+        <li>
+          <code>@mailport/core</code>: Zero-dependency engine defining core contracts, validation,
+          address parsing, and error primitives.
+        </li>
+        <li>
+          <code>@mailport/mime</code>: Bounded-memory streaming MIME generator returning
+          <code>AsyncIterable&lt;Uint8Array&gt;</code>.
+        </li>
+        <li>
+          <code>@mailport/smtp</code>: Reliable SMTP transport with STARTTLS, SASL, and
+          dot-stuffing.
+        </li>
+        <li>
+          <code>@mailport/testing</code>: In-memory transport and inbox for network-free testing.
+        </li>
+        <li>
+          <code>mailport</code>: Unified umbrella SDK re-exporting all packages for onboarding
+          simplicity.
+        </li>
+      </ul>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

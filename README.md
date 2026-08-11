@@ -6,7 +6,7 @@
 [![npm version](https://img.shields.io/npm/v/mailport.svg)](https://www.npmjs.com/package/mailport)
 [![Node.js CI](https://github.com/mahe-gi/mailport/actions/workflows/ci.yml/badge.svg)](https://github.com/mahe-gi/mailport/actions)
 
-MailPort is a modern email sending SDK built for Node.js 22+. It features zero-copy MIME stream generation, reliable single-connection SMTP transport with strict security defaults, and zero-network in-memory test utilities.
+MailPort is a modern email sending SDK built for Node.js 22+. It features bounded-memory MIME stream generation, reliable single-connection SMTP transport with strict security defaults, and zero-network in-memory test utilities.
 
 ---
 
@@ -61,11 +61,11 @@ console.log('Accepted recipients:', result.accepted);
 
 | Package                                                                | Version | Description                                                      |
 | ---------------------------------------------------------------------- | ------- | ---------------------------------------------------------------- |
-| [`mailport`](https://www.npmjs.com/package/mailport)                   | `0.0.1` | Unified SDK re-exporting core, MIME, SMTP, and testing utilities |
-| [`@mailport/core`](https://www.npmjs.com/package/@mailport/core)       | `0.0.1` | Core mailer engine, types, address validation, error hierarchy   |
-| [`@mailport/mime`](https://www.npmjs.com/package/@mailport/mime)       | `0.0.1` | Zero-copy streaming MIME builder and encoders                    |
-| [`@mailport/smtp`](https://www.npmjs.com/package/@mailport/smtp)       | `0.0.1` | Reliable SMTP transport supporting STARTTLS & SASL               |
-| [`@mailport/testing`](https://www.npmjs.com/package/@mailport/testing) | `0.0.1` | Zero-network `InMemoryTransport` and `InMemoryInbox`             |
+| [`mailport`](https://www.npmjs.com/package/mailport)                   | `0.0.3` | Unified SDK re-exporting core, MIME, SMTP, and testing utilities |
+| [`@mailport/core`](https://www.npmjs.com/package/@mailport/core)       | `0.0.3` | Core mailer engine, types, address validation, error hierarchy   |
+| [`@mailport/mime`](https://www.npmjs.com/package/@mailport/mime)       | `0.0.3` | Bounded-memory streaming MIME builder and encoders               |
+| [`@mailport/smtp`](https://www.npmjs.com/package/@mailport/smtp)       | `0.0.3` | Reliable SMTP transport supporting STARTTLS & SASL               |
+| [`@mailport/testing`](https://www.npmjs.com/package/@mailport/testing) | `0.0.3` | Zero-network `InMemoryTransport` and `InMemoryInbox`             |
 
 ---
 

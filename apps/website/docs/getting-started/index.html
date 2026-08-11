@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Getting Started with MailPort – Node.js Email SDK</title>
+    <meta
+      name="description"
+      content="Learn how to install, configure, and send your first email using MailPort, the testable streaming email SDK for Node.js."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/docs/getting-started" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/docs/getting-started" />
+    <meta property="og:title" content="Getting Started with MailPort – Node.js Email SDK" />
+    <meta
+      property="og:description"
+      content="Learn how to install, configure, and send your first email using MailPort, the testable streaming email SDK for Node.js."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/docs/getting-started" />
+    <meta name="twitter:title" content="Getting Started with MailPort – Node.js Email SDK" />
+    <meta
+      name="twitter:description"
+      content="Learn how to install, configure, and send your first email using MailPort, the testable streaming email SDK for Node.js."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Getting Started</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/compare/nodemailer" class="nav-link">Compare</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Getting Started with MailPort</h1>
+      <p style="color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem">
+        MailPort is a type-safe Node.js email SDK for Node.js 22+.
+      </p>
+
+      <h2>1. Installation</h2>
+      <p>Install the unified umbrella package:</p>
+      <div class="code-block">
+        <pre><code>npm install mailport</code></pre>
+      </div>
+
+      <h2>2. Basic Configuration</h2>
+      <p>Create a mailer instance using environment variables for credentials:</p>
+      <div class="code-block">
+        <pre><code>import { createMailer, smtp } from 'mailport';
+
+const mailer = createMailer({
+  transport: smtp({
+    host: process.env.SMTP_HOST!,
+    port: Number(process.env.SMTP_PORT) || 587,
+    tls: 'starttls',
+    auth: {
+      user: process.env.SMTP_USER!,
+      pass: process.env.SMTP_PASSWORD!,
+    },
+  }),
+});
+
+const result = await mailer.send({
+  from: 'app@example.com',
+  to: 'user@example.com',
+  subject: 'Welcome to MailPort',
+  text: 'Your email setup is running cleanly.',
+});
+
+console.log('Accepted recipients:', result.accepted);</code></pre>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

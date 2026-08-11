@@ -1,17 +1,34 @@
 {
   "name": "mailport",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "description": "Unified email SDK for Node.js wrapping MailPort core, MIME, SMTP, and testing utilities",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
   "keywords": [
     "email",
-    "mailer",
     "smtp",
+    "mailer",
+    "transactional-email",
+    "email-testing",
+    "nodejs",
+    "typescript",
     "mime",
-    "testing",
-    "mailport"
+    "attachments",
+    "streaming",
+    "vitest",
+    "tls",
+    "sasl"
   ],
   "license": "MIT",
   "homepage": "https://mailport-site.pages.dev",

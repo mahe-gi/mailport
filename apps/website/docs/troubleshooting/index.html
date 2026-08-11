@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Troubleshooting Common Email & SMTP Issues – MailPort</title>
+    <meta
+      name="description"
+      content="Diagnose and resolve common SMTP connection timeouts, STARTTLS failures, authentication issues, and ESM imports in MailPort."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/docs/troubleshooting" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/docs/troubleshooting" />
+    <meta property="og:title" content="Troubleshooting Common Email & SMTP Issues – MailPort" />
+    <meta
+      property="og:description"
+      content="Diagnose and resolve common SMTP connection timeouts, STARTTLS failures, authentication issues, and ESM imports in MailPort."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/docs/troubleshooting" />
+    <meta name="twitter:title" content="Troubleshooting Common Email & SMTP Issues – MailPort" />
+    <meta
+      name="twitter:description"
+      content="Diagnose and resolve common SMTP connection timeouts, STARTTLS failures, authentication issues, and ESM imports in MailPort."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Getting Started</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/compare/nodemailer" class="nav-link">Compare</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Troubleshooting Common Issues</h1>
+
+      <h2>1. Connection Refused / Timeouts</h2>
+      <p>
+        Verify that port 587 (STARTTLS) or port 465 (Implicit TLS) is open on your host firewall.
+        Check that `process.env.SMTP_HOST` points to a valid hostname.
+      </p>
+
+      <h2>2. Authentication Failure (MailAuthError)</h2>
+      <p>
+        MailPort requires TLS encryption before sending credentials. Ensure `tls: 'starttls'` or
+        `tls: 'implicit'` is set. Verify application password or SMTP credential permissions.
+      </p>
+
+      <h2>3. TLS Verification Error (MailTlsError)</h2>
+      <p>
+        MailPort strictly verifies TLS certificates. If using self-signed certificates in local
+        dev/testing environments, pass custom CA certificates via `ca: readFileSync('./ca.pem')`.
+      </p>
+
+      <h2>4. ESM Import Errors</h2>
+      <p>
+        MailPort is published strictly as ESM modules for Node.js 22+. Ensure your `package.json`
+        specifies `"type": "module"`.
+      </p>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

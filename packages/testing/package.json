@@ -1,14 +1,19 @@
 {
   "name": "@mailport/testing",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "description": "Network-free test utilities, in-memory transport, and Vitest matchers for MailPort",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "sideEffects": false,
   "keywords": [
     "email",
     "testing",
     "mock",
+    "inbox",
     "vitest",
     "mailport"
   ],

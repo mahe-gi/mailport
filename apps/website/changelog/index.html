@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MailPort Release Changelog – v0.0.3</title>
+    <meta
+      name="description"
+      content="Release notes, version history, and updates for MailPort Node.js email SDK."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/changelog" />
+    <link rel="stylesheet" href="../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/changelog" />
+    <meta property="og:title" content="MailPort Release Changelog – v0.0.3" />
+    <meta
+      property="og:description"
+      content="Release notes, version history, and updates for MailPort Node.js email SDK."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/changelog" />
+    <meta name="twitter:title" content="MailPort Release Changelog – v0.0.3" />
+    <meta
+      name="twitter:description"
+      content="Release notes, version history, and updates for MailPort Node.js email SDK."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Docs</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/changelog" class="nav-link">Changelog</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>MailPort Changelog</h1>
+
+      <div style="margin-top: 2rem">
+        <h2>v0.0.3 – 2026-08-11 (Developer Preview Update)</h2>
+        <ul>
+          <li>
+            <strong>Version Alignment & Package Audit:</strong> Bumped all package manifests and
+            website badges to <code>0.0.3</code>. Added <code>exports</code>, <code>engines</code>,
+            <code>sideEffects: false</code>, and expanded keywords across all package manifests.
+          </li>
+          <li>
+            <strong>Empirical Memory Profiling:</strong> Expanded benchmark sampling to record V8
+            <code>heapUsed</code>, <code>rss</code>, <code>external</code>, and
+            <code>arrayBuffers</code> across 10 MB, 100 MB, and 500 MB attachment streams.
+          </li>
+          <li>
+            <strong>Social Media Preview:</strong> Generated 1200x630 PNG Open Graph social preview
+            asset (<code>og-image.png</code>) with explicit <code>image/png</code> metadata.
+          </li>
+          <li>
+            <strong>CI Quality Gates:</strong> Integrated automated version consistency checks,
+            coverage thresholds, tarball pre-pack verification, multi-page site build, and static
+            route smoke tests into GitHub Actions workflow.
+          </li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 2rem">
+        <h2>v0.0.2 – 2026-08-06 (Initial npm Release)</h2>
+        <ul>
+          <li>
+            Initial npm package release for <code>mailport</code>, <code>@mailport/core</code>,
+            <code>@mailport/mime</code>, <code>@mailport/smtp</code>, and
+            <code>@mailport/testing</code>.
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive MIME Streaming Playground – MailPort</title>
+    <meta
+      name="description"
+      content="Test MailPort MIME stream generation live in your browser. Inspect RFC 5322 output chunks without sending email."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/playground" />
+    <link rel="stylesheet" href="../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/playground" />
+    <meta property="og:title" content="Interactive MIME Streaming Playground – MailPort" />
+    <meta
+      property="og:description"
+      content="Test MailPort MIME stream generation live in your browser. Inspect RFC 5322 output chunks without sending email."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/playground" />
+    <meta name="twitter:title" content="Interactive MIME Streaming Playground – MailPort" />
+    <meta
+      name="twitter:description"
+      content="Test MailPort MIME stream generation live in your browser. Inspect RFC 5322 output chunks without sending email."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Docs</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/playground" class="nav-link">Playground</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Interactive MIME Streaming Playground</h1>
+      <p style="color: var(--muted); font-size: 1.1rem">
+        Simulate RFC 5322 MIME stream chunk generation locally in your browser.
+      </p>
+
+      <div class="disclaimer-banner">
+        <span>ℹ️</span>
+        <strong
+          >This playground runs locally in your browser. It does not send email or transmit SMTP
+          credentials.</strong
+        >
+      </div>
+
+      <div class="playground-box">
+        <div class="playground-grid">
+          <div class="playground-inputs">
+            <div class="form-group">
+              <label for="sim-from">From Address</label>
+              <input type="text" id="sim-from" class="form-control" value="sender@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="sim-to">To Address</label>
+              <input type="text" id="sim-to" class="form-control" value="recipient@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="sim-subject">Subject</label>
+              <input
+                type="text"
+                id="sim-subject"
+                class="form-control"
+                value="Standalone Playground Test"
+              />
+            </div>
+            <div class="form-group">
+              <label for="sim-attachment">Stream Attachment Size</label>
+              <select id="sim-attachment" class="form-control">
+                <option value="none">No Attachment</option>
+                <option value="1mb" selected>1 MB Streamed Attachment</option>
+                <option value="10mb">10 MB Streamed Attachment</option>
+                <option value="100mb">100 MB Streamed Attachment</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sim-body">Body Text</label>
+              <textarea id="sim-body" class="form-control" rows="3">
+Testing MailPort stream builder.</textarea>
+            </div>
+
+            <div class="action-row">
+              <button id="btn-generate" class="btn btn-primary">Generate MIME Stream</button>
+              <button id="btn-share" class="btn btn-secondary">Share Link</button>
+              <button id="btn-reset" class="btn btn-outline">Reset</button>
+            </div>
+          </div>
+
+          <div class="playground-output-container">
+            <div class="metrics-bar">
+              <span id="stat-chunks">Chunks: 0</span>
+              <span id="stat-bytes">Bytes: 0 KB</span>
+              <span id="stat-duration">Duration: 0 ms</span>
+            </div>
+            <div id="stream-output" class="stream-output">
+              Click "Generate MIME Stream" to simulate streaming.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+
+    <script type="module" src="../src/main.ts"></script>
+  </body>
+</html>

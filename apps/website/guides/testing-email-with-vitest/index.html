@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testing Email with Vitest & MailPort Guide</title>
+    <meta
+      name="description"
+      content="Step-by-step guide to writing deterministic, zero-network email tests using Vitest and MailPort InMemoryTransport."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/guides/testing-email-with-vitest" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://mailport-site.pages.dev/guides/testing-email-with-vitest"
+    />
+    <meta property="og:title" content="Testing Email with Vitest & MailPort Guide" />
+    <meta
+      property="og:description"
+      content="Step-by-step guide to writing deterministic, zero-network email tests using Vitest and MailPort InMemoryTransport."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:url"
+      content="https://mailport-site.pages.dev/guides/testing-email-with-vitest"
+    />
+    <meta name="twitter:title" content="Testing Email with Vitest & MailPort Guide" />
+    <meta
+      name="twitter:description"
+      content="Step-by-step guide to writing deterministic, zero-network email tests using Vitest and MailPort InMemoryTransport."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Docs</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Testing Emails with Vitest</h1>
+      <p>Write clean, zero-network unit tests using <code>@mailport/testing</code>:</p>
+
+      <div class="code-block">
+        <pre><code>import { describe, expect, it } from 'vitest';
+import { InMemoryTransport, createTestMailer } from '@mailport/testing';
+
+describe('Password Reset Notification', () => {
+  it('captures password reset token email', async () => {
+    const transport = new InMemoryTransport();
+    const mailer = createTestMailer({ transport });
+
+    await mailer.send({
+      from: 'auth@example.com',
+      to: 'user@example.com',
+      subject: 'Reset Password',
+      text: 'Your reset code is 123456.',
+    });
+
+    expect(transport.inbox.count).toBe(1);
+    const msg = transport.inbox.latest();
+    expect(msg?.subject).toBe('Reset Password');
+    expect(msg?.text).toContain('123456');
+  });
+});</code></pre>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

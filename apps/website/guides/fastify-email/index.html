@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fastify Email Integration Guide – MailPort</title>
+    <meta
+      name="description"
+      content="Learn how to register MailPort as a Fastify plugin for high-performance transactional email delivery."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/guides/fastify-email" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/guides/fastify-email" />
+    <meta property="og:title" content="Fastify Email Integration Guide – MailPort" />
+    <meta
+      property="og:description"
+      content="Learn how to register MailPort as a Fastify plugin for high-performance transactional email delivery."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/guides/fastify-email" />
+    <meta name="twitter:title" content="Fastify Email Integration Guide – MailPort" />
+    <meta
+      name="twitter:description"
+      content="Learn how to register MailPort as a Fastify plugin for high-performance transactional email delivery."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Docs</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Fastify Email Plugin Guide</h1>
+      <p>Register MailPort inside Fastify server instances:</p>
+
+      <div class="code-block">
+        <pre><code>import Fastify from 'fastify';
+import { createMailer, smtp } from 'mailport';
+
+const fastify = Fastify({ logger: true });
+
+const mailer = createMailer({
+  transport: smtp({
+    host: process.env.SMTP_HOST!,
+    port: 587,
+    auth: {
+      user: process.env.SMTP_USER!,
+      pass: process.env.SMTP_PASSWORD!,
+    },
+  }),
+});
+
+fastify.post('/send-mail', async (request, reply) => {
+  const result = await mailer.send({
+    from: 'app@example.com',
+    to: 'user@example.com',
+    subject: 'Fastify Notification',
+    text: 'Sent from Fastify route handler.',
+  });
+
+  return { id: result.id };
+});
+
+fastify.listen({ port: 3000 });</code></pre>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

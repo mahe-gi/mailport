@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Testing & In-Memory Inbox – MailPort</title>
+    <meta
+      name="description"
+      content="Learn how to test emails without network calls using MailPort InMemoryTransport and InMemoryInbox with Vitest integration."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/docs/testing" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/docs/testing" />
+    <meta property="og:title" content="Email Testing & In-Memory Inbox – MailPort" />
+    <meta
+      property="og:description"
+      content="Learn how to test emails without network calls using MailPort InMemoryTransport and InMemoryInbox with Vitest integration."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/docs/testing" />
+    <meta name="twitter:title" content="Email Testing & In-Memory Inbox – MailPort" />
+    <meta
+      name="twitter:description"
+      content="Learn how to test emails without network calls using MailPort InMemoryTransport and InMemoryInbox with Vitest integration."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Getting Started</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/compare/nodemailer" class="nav-link">Compare</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Deterministic Email Testing</h1>
+      <p style="color: var(--muted); font-size: 1.1rem">
+        Test every email without sending a real message or mocking HTTP libraries.
+      </p>
+
+      <h2>InMemoryTransport & InMemoryInbox</h2>
+      <p>
+        <code>@mailport/testing</code> provides a zero-network transport that captures outgoing
+        messages in an inspectable memory inbox.
+      </p>
+
+      <div class="code-block">
+        <pre><code>import { describe, expect, it } from 'vitest';
+import { InMemoryTransport, createTestMailer } from '@mailport/testing';
+
+describe('User Registration Email', () => {
+  it('captures welcome email without network calls', async () => {
+    const transport = new InMemoryTransport();
+    const mailer = createTestMailer({ transport });
+
+    await mailer.send({
+      from: 'app@example.com',
+      to: 'user@example.com',
+      subject: 'Welcome to App',
+      text: 'Thanks for signing up.',
+    });
+
+    expect(transport.inbox.count).toBe(1);
+    const latest = transport.inbox.latest();
+    expect(latest?.to[0].address).toBe('user@example.com');
+  });
+});</code></pre>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

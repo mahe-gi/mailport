@@ -1,14 +1,26 @@
 {
   "name": "@mailport/core",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "description": "Core engine, types, validation and error primitives for MailPort",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
   "keywords": [
     "email",
     "mailer",
     "mailport",
+    "transactional-email",
+    "typescript",
     "types",
     "validation"
   ],
