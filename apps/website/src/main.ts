@@ -1,15 +1,39 @@
-// Copy button feedback handlers
-const copyBtn1 = document.getElementById('copy-btn-1');
+// Copy button & install pill feedback handlers with toast notification
+function showToast(message: string): void {
+  const existingToast = document.querySelector('.toast');
+  if (existingToast) existingToast.remove();
 
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerText = message;
+  document.body.appendChild(toast);
+
+  setTimeout((): void => {
+    toast.remove();
+  }, 2500);
+}
+
+const copyBtn1 = document.getElementById('copy-btn-1');
 if (copyBtn1) {
   copyBtn1.addEventListener('click', (): void => {
-    navigator.clipboard.writeText('npm install mailport');
+    navigator.clipboard.writeText('pnpm add mailport');
     copyBtn1.innerText = 'Copied!';
+    showToast('Copied "pnpm add mailport" to clipboard');
     setTimeout((): void => {
       copyBtn1.innerText = 'Copy';
     }, 2000);
   });
 }
+
+// Copy Install Pills
+const installPills = document.querySelectorAll<HTMLElement>('.install-pill');
+installPills.forEach((pill): void => {
+  pill.addEventListener('click', (): void => {
+    const textToCopy = pill.getAttribute('data-copy') || pill.innerText.trim();
+    navigator.clipboard.writeText(textToCopy);
+    showToast(`Copied "${textToCopy}" to clipboard`);
+  });
+});
 
 // Documentation Sidebar Tab Navigation
 const sideBtns = document.querySelectorAll<HTMLButtonElement>('.side-btn');
@@ -121,7 +145,7 @@ if (btnGenerate && outputBox) {
     const encoder = new TextEncoder();
 
     for (const chunk of chunks) {
-      await new Promise((resolve) => setTimeout(resolve, 20)); // Subtle animation
+      await new Promise((resolve) => setTimeout(resolve, 15)); // Smooth micro-animation
       outputBox.textContent += chunk;
       const bytes = encoder.encode(chunk).length;
       totalBytes += bytes;
@@ -162,6 +186,7 @@ if (btnShare) {
     const shareUrl = `${window.location.origin}${window.location.pathname}#playground?${params.toString()}`;
     navigator.clipboard.writeText(shareUrl);
     btnShare.innerText = 'Link Copied!';
+    showToast('Playground configuration URL copied');
     setTimeout(() => {
       btnShare.innerText = 'Share Link';
     }, 2000);
