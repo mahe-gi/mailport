@@ -1,6 +1,6 @@
 # @mailport/mime
 
-> Zero-copy streaming MIME generation pipeline for MailPort.
+> Bounded-memory streaming MIME generation pipeline for MailPort.
 
 Part of the **MailPort** open-source email SDK ecosystem for Node.js.
 

@@ -1,0 +1,13 @@
+{
+  "name": "@mailport/example-large-attachment",
+  "version": "0.0.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --expose-gc --import tsx src/stream-large-attachment.ts",
+    "typecheck": "tsc -p tsconfig.typecheck.json"
+  },
+  "dependencies": {
+    "mailport": "workspace:*"
+  }
+}

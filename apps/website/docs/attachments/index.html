@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bounded-Memory Attachment Streaming – MailPort</title>
+    <meta
+      name="description"
+      content="Stream large email attachments in Node.js without memory inflation using MailPort AsyncIterable MIME streaming."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/docs/attachments" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/docs/attachments" />
+    <meta property="og:title" content="Bounded-Memory Attachment Streaming – MailPort" />
+    <meta
+      property="og:description"
+      content="Stream large email attachments in Node.js without memory inflation using MailPort AsyncIterable MIME streaming."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/docs/attachments" />
+    <meta name="twitter:title" content="Bounded-Memory Attachment Streaming – MailPort" />
+    <meta
+      name="twitter:description"
+      content="Stream large email attachments in Node.js without memory inflation using MailPort AsyncIterable MIME streaming."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Getting Started</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/compare/nodemailer" class="nav-link">Compare</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Bounded-Memory Attachment Streaming</h1>
+      <p style="color: var(--muted); font-size: 1.1rem">
+        Stream 10 MB, 100 MB, or larger attachments with bounded memory usage.
+      </p>
+
+      <h2>Supported Attachment Types</h2>
+      <ul>
+        <li><strong>BufferAttachment:</strong> In-memory Uint8Array or Buffer.</li>
+        <li><strong>PathAttachment:</strong> Local filesystem path streamed chunk-by-chunk.</li>
+        <li>
+          <strong>StreamAttachment:</strong> Any <code>AsyncIterable&lt;Uint8Array&gt;</code> stream
+          source.
+        </li>
+      </ul>
+
+      <div class="code-block">
+        <pre><code>import { createReadStream } from 'node:fs';
+import { createMailer, smtp } from 'mailport';
+
+const mailer = createMailer({ transport: smtp({ host: process.env.SMTP_HOST! }) });
+
+await mailer.send({
+  from: 'reports@example.com',
+  to: 'analytics@example.com',
+  subject: 'Monthly Export',
+  attachments: [
+    {
+      type: 'stream',
+      filename: 'export_100mb.csv',
+      stream: createReadStream('./export_100mb.csv'),
+    },
+  ],
+});</code></pre>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Performance Benchmarks & Memory Metrics – MailPort</title>
+    <meta
+      name="description"
+      content="Empirical performance benchmarks and memory usage profiling for MailPort MIME streaming across 10 MB, 100 MB, and 500 MB attachment streams."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/benchmarks" />
+    <link rel="stylesheet" href="../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/benchmarks" />
+    <meta property="og:title" content="Performance Benchmarks & Memory Metrics – MailPort" />
+    <meta
+      property="og:description"
+      content="Empirical performance benchmarks and memory usage profiling for MailPort MIME streaming across 10 MB, 100 MB, and 500 MB attachment streams."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/benchmarks" />
+    <meta name="twitter:title" content="Performance Benchmarks & Memory Metrics – MailPort" />
+    <meta
+      name="twitter:description"
+      content="Empirical performance benchmarks and memory usage profiling for MailPort MIME streaming across 10 MB, 100 MB, and 500 MB attachment streams."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Getting Started</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/compare/nodemailer" class="nav-link">Compare</a>
+          <a href="/benchmarks" class="nav-link">Benchmarks</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Performance Benchmarks & Memory Metrics</h1>
+      <p style="color: var(--muted); font-size: 1.1rem; margin-bottom: 1rem">
+        Empirical memory deltas (heapUsed, RSS, ArrayBuffers) measured across 3 passes per payload
+        size.
+      </p>
+
+      <div
+        style="
+          background: var(--surface);
+          border: 1px solid var(--border);
+          padding: 1rem 1.5rem;
+          border-radius: 6px;
+          margin-bottom: 2rem;
+          font-size: 0.9rem;
+          color: var(--muted);
+        "
+      >
+        <strong>Conclusion:</strong> The measurements support sublinear memory growth and
+        demonstrate that MailPort does not buffer the complete attachment in memory under the tested
+        conditions.<br /><br />
+        <em
+          >Note: Throughput figures represent local synthetic loopback stream processing. Real-world
+          SMTP delivery speed depends on remote server socket capacity and network latency.</em
+        >
+      </div>
+
+      <h2>Multi-Run Streaming MIME Benchmark</h2>
+      <div class="table-wrapper" style="margin-bottom: 3rem">
+        <table class="packages-table">
+          <thead>
+            <tr>
+              <th>Target Payload</th>
+              <th>Emitted Payload</th>
+              <th>Median Throughput</th>
+              <th>Median Heap Δ</th>
+              <th>Worst Heap Δ</th>
+              <th>Median RSS Δ</th>
+              <th>Median ArrayBuffer Δ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>10 MB</strong></td>
+              <td>13.7 MB</td>
+              <td><strong>418.3 MB/s</strong></td>
+              <td>14.9 MB</td>
+              <td>19.3 MB</td>
+              <td>19.1 MB</td>
+              <td>13.6 MB</td>
+            </tr>
+            <tr>
+              <td><strong>100 MB</strong></td>
+              <td>136.8 MB</td>
+              <td><strong>582.7 MB/s</strong></td>
+              <td>47.7 MB</td>
+              <td>74.6 MB</td>
+              <td>79.3 MB</td>
+              <td>32.5 MB</td>
+            </tr>
+            <tr>
+              <td><strong>500 MB</strong></td>
+              <td>684.2 MB</td>
+              <td><strong>614.7 MB/s</strong></td>
+              <td>74.6 MB</td>
+              <td>74.6 MB</td>
+              <td>69.5 MB</td>
+              <td>49.7 MB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Benchmark Environment</h2>
+      <ul>
+        <li><strong>Node.js:</strong> v24.18.0 (with <code>--expose-gc</code>)</li>
+        <li><strong>OS / Architecture:</strong> macOS (Darwin ARM64)</li>
+        <li><strong>Command:</strong> <code>pnpm benchmark:mime</code></li>
+      </ul>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

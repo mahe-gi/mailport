@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security & TLS Defaults – MailPort</title>
+    <meta
+      name="description"
+      content="Overview of MailPort security policies, mandatory TLS verification, SASL security, and log redaction."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/docs/security" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/docs/security" />
+    <meta property="og:title" content="Security & TLS Defaults – MailPort" />
+    <meta
+      property="og:description"
+      content="Overview of MailPort security policies, mandatory TLS verification, SASL security, and log redaction."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/docs/security" />
+    <meta name="twitter:title" content="Security & TLS Defaults – MailPort" />
+    <meta
+      name="twitter:description"
+      content="Overview of MailPort security policies, mandatory TLS verification, SASL security, and log redaction."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Getting Started</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/compare/nodemailer" class="nav-link">Compare</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Security Architecture & Strict Defaults</h1>
+
+      <h2>Security Principles</h2>
+      <ul>
+        <li>
+          <strong>Mandatory TLS Verification:</strong> Server TLS certificates and hostnames are
+          strictly verified against trusted CAs. Insecure certificate bypass flags are intentionally
+          forbidden.
+        </li>
+        <li>
+          <strong>Enforced Encrypted Authentication:</strong> SASL PLAIN / LOGIN credentials cannot
+          be transmitted over unencrypted plaintext sockets.
+        </li>
+        <li>
+          <strong>BCC Header Omission:</strong> Bcc recipient addresses are strictly omitted from
+          generated MIME headers per RFC 5322 security requirements.
+        </li>
+        <li>
+          <strong>Automatic Log Redaction:</strong> Passwords, API tokens, and secret fields are
+          automatically scrubbed from error details in logs.
+        </li>
+        <li>
+          <strong>Header Injection Protection:</strong> CR/LF sequences in headers, addresses, and
+          subject lines are rejected at the validation boundary.
+        </li>
+      </ul>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

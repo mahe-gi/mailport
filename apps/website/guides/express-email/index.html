@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sending Emails in Express.js with MailPort Guide</title>
+    <meta
+      name="description"
+      content="Learn how to integrate MailPort with Express.js applications using environment variables and typed error handling."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/guides/express-email" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/guides/express-email" />
+    <meta property="og:title" content="Sending Emails in Express.js with MailPort Guide" />
+    <meta
+      property="og:description"
+      content="Learn how to integrate MailPort with Express.js applications using environment variables and typed error handling."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/guides/express-email" />
+    <meta name="twitter:title" content="Sending Emails in Express.js with MailPort Guide" />
+    <meta
+      name="twitter:description"
+      content="Learn how to integrate MailPort with Express.js applications using environment variables and typed error handling."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Docs</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/compare/nodemailer" class="nav-link">Compare</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Express.js Email Integration Guide</h1>
+
+      <p>
+        Integrate MailPort cleanly into Express.js route handlers with environment variables and
+        error handling:
+      </p>
+
+      <div class="code-block">
+        <pre><code>import express from 'express';
+import { createMailer, smtp, MailError } from 'mailport';
+
+const app = express();
+app.use(express.json());
+
+const mailer = createMailer({
+  transport: smtp({
+    host: process.env.SMTP_HOST!,
+    port: Number(process.env.SMTP_PORT) || 587,
+    auth: {
+      user: process.env.SMTP_USER!,
+      pass: process.env.SMTP_PASSWORD!,
+    },
+  }),
+});
+
+app.post('/api/send-welcome', async (req, res) => {
+  try {
+    const result = await mailer.send({
+      from: 'app@example.com',
+      to: req.body.email,
+      subject: 'Welcome to our platform',
+      text: 'Thanks for signing up.',
+    });
+
+    res.json({ success: true, messageId: result.id });
+  } catch (err) {
+    if (err instanceof MailError) {
+      res.status(400).json({ error: err.message, code: err.code, retryable: err.retryable });
+    } else {
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  }
+});
+
+app.listen(3000);</code></pre>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

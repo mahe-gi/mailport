@@ -5,6 +5,12 @@
     { "path": "packages/testing" },
     { "path": "packages/mime" },
     { "path": "packages/smtp" },
-    { "path": "examples/node" }
+    { "path": "packages/mailport" },
+    { "path": "examples/node" },
+    { "path": "examples/express" },
+    { "path": "examples/nextjs" },
+    { "path": "examples/fastify" },
+    { "path": "examples/vitest" },
+    { "path": "examples/large-attachment" }
   ]
 }

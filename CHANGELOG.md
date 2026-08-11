@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.0.3] - 2026-08-11
+
+### Developer Preview Release Update (Package Metadata & Audit Fixes)
+
+- **Repository Alignment & Credibility**:
+  - Unified workspace versions to `0.0.2` across package manifests, READMEs, website, and documentation.
+  - Added automated `pnpm validate:versions` validation script for CI pipeline.
+  - Refined public marketing language from "zero-copy" to "bounded-memory MIME streaming" based on empirical memory profiling.
+  - Clarified single-connection SMTP transport lifecycle vs connection pooling behavior.
+  - Added explicit Developer Preview maturity indicators.
+
+- **Documentation & Technical SEO**:
+  - Structured static documentation architecture with crawlable routes (`/docs/smtp`, `/docs/testing`, `/docs/attachments`, `/docs/errors`, `/docs/security`, `/docs/architecture`).
+  - Added fair, objective Nodemailer comparison matrix (`/compare/nodemailer`).
+  - Added Open Graph, Twitter cards, JSON-LD structured data, sitemap.xml, robots.txt, and high-contrast social preview assets.
+
+- **Examples & Performance**:
+  - Added runnable framework examples for Express, Next.js, Fastify, Vitest, and Large Attachment streaming.
+  - Published reproducible benchmark methodology and empirical results (`BENCHMARK_METHODOLOGY.md` & `BENCHMARK_RESULTS.md`).
+
+---
+
 ## [0.0.1] - 2026-08-06
 
 ### Initial Release

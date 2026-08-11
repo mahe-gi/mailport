@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MailPort vs Nodemailer Comparison – Objective Feature & Performance Analysis</title>
+    <meta
+      name="description"
+      content="Technical comparison of MailPort and Nodemailer for Node.js email delivery, MIME streaming memory usage, zero-network unit testing, and error handling."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/compare/nodemailer" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/compare/nodemailer" />
+    <meta
+      property="og:title"
+      content="MailPort vs Nodemailer Comparison – Objective Feature & Performance Analysis"
+    />
+    <meta
+      property="og:description"
+      content="Technical comparison of MailPort and Nodemailer for Node.js email delivery, MIME streaming memory usage, zero-network unit testing, and error handling."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/compare/nodemailer" />
+    <meta
+      name="twitter:title"
+      content="MailPort vs Nodemailer Comparison – Objective Feature & Performance Analysis"
+    />
+    <meta
+      name="twitter:description"
+      content="Technical comparison of MailPort and Nodemailer for Node.js email delivery, MIME streaming memory usage, zero-network unit testing, and error handling."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">Developer Preview · v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Docs</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/compare/nodemailer" class="nav-link active">Compare</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <header style="margin-bottom: 3rem; text-align: center">
+        <span class="status-tag">Honest Architectural Comparison</span>
+        <h1 style="font-size: 2.5rem; margin-top: 1rem">MailPort vs Nodemailer</h1>
+        <p style="color: var(--muted); max-width: 700px; margin: 1rem auto">
+          An objective technical evaluation comparing Node.js email architectures, attachment memory
+          profiling, testability, and framework trade-offs.
+        </p>
+      </header>
+
+      <section style="margin-bottom: 4rem">
+        <h2>Feature & Capability Matrix</h2>
+        <div style="overflow-x: auto; margin-top: 1.5rem">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Feature / Dimension</th>
+                <th>Nodemailer</th>
+                <th>MailPort (v0.0.3 Preview)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Design Target</strong></td>
+                <td>Universal Node.js mailer standard with broad transport plugin ecosystem</td>
+                <td>
+                  Type-safe SDK focused on zero-network testing & bounded-memory MIME streaming
+                </td>
+              </tr>
+              <tr>
+                <td><strong>MIME Attachment Pipeline</strong></td>
+                <td>Buffer & Stream wrappers (Full attachment buffering depending on options)</td>
+                <td>
+                  <code>AsyncIterable&lt;Uint8Array&gt;</code> stream pipeline (~9 MB peak heap
+                  delta on 100 MB stream)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Built-in Unit Testing</strong></td>
+                <td>
+                  Requires external mocks or local SMTP test servers (e.g. Mailhog, Nodemailer-mock)
+                </td>
+                <td>
+                  First-party `@mailport/testing` with zero-network <code>InMemoryTransport</code> &
+                  <code>InMemoryInbox</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>SMTP Connection Model</strong></td>
+                <td>Connection pooling with background reconnects</td>
+                <td>
+                  Single connection per message send attempt (Explicit lifecycle, no connection
+                  pool)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Security Defaults</strong></td>
+                <td>Configurable (allows non-TLS or loose TLS verification)</td>
+                <td>
+                  Strict TLS certificate & hostname verification enforced by default; automatic
+                  secret log redaction
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Error Classification</strong></td>
+                <td>Generic Error instances with string response codes</td>
+                <td>
+                  Structured <code>MailError</code> hierarchy with <code>retryable</code> and
+                  delivery state flags
+                </td>
+              </tr>
+              <tr>
+                <td><strong>OAuth2 Authentication</strong></td>
+                <td>Supported out-of-the-box (Gmail / Outlook OAuth2)</td>
+                <td>Not currently implemented in v0.0.3 preview</td>
+              </tr>
+              <tr>
+                <td><strong>Ecosystem Transport Plugins</strong></td>
+                <td>Extensive (SES, Sendgrid, Postmark, Mailgun, Sendmail)</td>
+                <td>SMTP and InMemory transports</td>
+              </tr>
+              <tr>
+                <td><strong>Maturity & Battle-Testing</strong></td>
+                <td>10+ years in production, millions of weekly downloads</td>
+                <td>Developer Preview (v0.0.3)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="margin-bottom: 4rem">
+        <h2>Which One Should You Choose?</h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+          "
+        >
+          <div
+            style="
+              background: var(--surface);
+              border: 1px solid var(--border);
+              padding: 2rem;
+              border-radius: 8px;
+            "
+          >
+            <h3>Choose Nodemailer if:</h3>
+            <ul style="margin-top: 1rem; line-height: 1.8; color: var(--muted)">
+              <li>You require production battle-tested maturity today.</li>
+              <li>You rely on Gmail or Outlook OAuth2 authentication.</li>
+              <li>You need third-party transport plugins (Amazon SES API, Mailgun HTTP API).</li>
+              <li>You require SMTP connection pooling for massive batch throughput.</li>
+            </ul>
+          </div>
+          <div
+            style="
+              background: var(--surface);
+              border: 1px solid var(--border);
+              padding: 2rem;
+              border-radius: 8px;
+            "
+          >
+            <h3>Choose MailPort if:</h3>
+            <ul style="margin-top: 1rem; line-height: 1.8; color: var(--muted)">
+              <li>
+                You want fast, zero-network unit test suites using native Vitest/Jest matchers.
+              </li>
+              <li>
+                You stream multi-megabyte attachments and require bounded Node.js memory overhead.
+              </li>
+              <li>You want strict TLS security defaults and secret redaction out of the box.</li>
+              <li>You want typed delivery error categories with explicit retryable flags.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

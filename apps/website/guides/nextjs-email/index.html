@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sending Emails in Next.js Route Handlers with MailPort</title>
+    <meta
+      name="description"
+      content="Guide for sending emails in Next.js App Router API route handlers using MailPort."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/guides/nextjs-email" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/guides/nextjs-email" />
+    <meta property="og:title" content="Sending Emails in Next.js Route Handlers with MailPort" />
+    <meta
+      property="og:description"
+      content="Guide for sending emails in Next.js App Router API route handlers using MailPort."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/guides/nextjs-email" />
+    <meta name="twitter:title" content="Sending Emails in Next.js Route Handlers with MailPort" />
+    <meta
+      name="twitter:description"
+      content="Guide for sending emails in Next.js App Router API route handlers using MailPort."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Docs</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Next.js App Router Integration Guide</h1>
+      <p>Use MailPort inside Next.js <code>app/api/send/route.ts</code> route handlers:</p>
+
+      <div class="code-block">
+        <pre><code>import { NextResponse } from 'next/server';
+import { createMailer, smtp } from 'mailport';
+
+const mailer = createMailer({
+  transport: smtp({
+    host: process.env.SMTP_HOST!,
+    port: 587,
+    auth: {
+      user: process.env.SMTP_USER!,
+      pass: process.env.SMTP_PASSWORD!,
+    },
+  }),
+});
+
+export async function POST(request: Request) {
+  const { to, subject, text } = await request.json();
+
+  const result = await mailer.send({
+    from: process.env.SMTP_FROM || 'noreply@example.com',
+    to,
+    subject,
+    text,
+  });
+
+  return NextResponse.json({ id: result.id, status: result.status });
+}</code></pre>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

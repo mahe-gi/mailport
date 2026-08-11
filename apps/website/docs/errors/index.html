@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Structured Errors & Delivery States – MailPort</title>
+    <meta
+      name="description"
+      content="Explore MailPort typed error hierarchy, retryable flags, and phase-aware delivery state classifications."
+    />
+    <link rel="canonical" href="https://mailport-site.pages.dev/docs/errors" />
+    <link rel="stylesheet" href="../../src/style.css" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/docs/errors" />
+    <meta property="og:title" content="Structured Errors & Delivery States – MailPort" />
+    <meta
+      property="og:description"
+      content="Explore MailPort typed error hierarchy, retryable flags, and phase-aware delivery state classifications."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/docs/errors" />
+    <meta name="twitter:title" content="Structured Errors & Delivery States – MailPort" />
+    <meta
+      name="twitter:description"
+      content="Explore MailPort typed error hierarchy, retryable flags, and phase-aware delivery state classifications."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="/" class="brand">
+          <span class="brand-text">MailPort</span>
+          <span class="badge">v0.0.3</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/docs/getting-started" class="nav-link">Getting Started</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/compare/nodemailer" class="nav-link">Compare</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 3rem; padding-bottom: 4rem">
+      <h1>Structured Errors & Delivery States</h1>
+      <p style="color: var(--muted); font-size: 1.1rem">
+        MailPort provides explicit error classes with retryable flags, delivery certainty
+        classifications, and automatic credential redaction.
+      </p>
+
+      <h2>Delivery States</h2>
+      <ul>
+        <li>
+          <code>not-sent</code>: Connection or validation failed before transmission. Safe to retry
+          immediately.
+        </li>
+        <li>
+          <code>rejected</code>: Server explicitly rejected sender, recipient, or body payload. Do
+          not retry without fixing the root cause.
+        </li>
+        <li>
+          <code>uncertain</code>: Socket disconnected after DATA payload transmission before final
+          250 response. <strong>Do NOT retry automatically</strong> to prevent duplicate emails.
+        </li>
+      </ul>
+
+      <h2>Error Hierarchy</h2>
+      <div class="code-block">
+        <pre><code>import {
+  MailError,
+  MailAuthError,
+  MailConnectionError,
+  MailUncertainError,
+} from 'mailport';
+
+try {
+  await mailer.send(message);
+} catch (err) {
+  if (err instanceof MailAuthError) {
+    console.error('SMTP credentials rejected');
+  } else if (err instanceof MailConnectionError) {
+    console.error('Connection failed prior to send. Retryable:', err.retryable);
+  } else if (err instanceof MailUncertainError) {
+    console.error('Network lost after body payload. Delivery status uncertain.');
+  }
+}</code></pre>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container"><p>MailPort Documentation – MIT License</p></div>
+    </footer>
+  </body>
+</html>

@@ -1,15 +1,27 @@
 {
   "name": "@mailport/mime",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "description": "Standards-compliant streaming MIME generation pipeline for @mailport/core",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
   "keywords": [
     "email",
     "mime",
     "streaming",
+    "attachments",
     "encoder",
+    "base64",
     "mailport"
   ],
   "license": "MIT",

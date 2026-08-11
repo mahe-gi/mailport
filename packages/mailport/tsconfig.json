@@ -3,13 +3,16 @@
   "compilerOptions": {
     "outDir": "./dist",
     "rootDir": "./src",
-    "baseUrl": ".",
-    "paths": {
-      "@mailport/core": ["../core/dist/index.d.ts"],
-      "@mailport/mime": ["../mime/dist/index.d.ts"],
-      "@mailport/smtp": ["../smtp/dist/index.d.ts"],
-      "@mailport/testing": ["../testing/dist/index.d.ts"]
-    }
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
   },
+  "references": [
+    { "path": "../core" },
+    { "path": "../mime" },
+    { "path": "../smtp" },
+    { "path": "../testing" }
+  ],
   "include": ["src/**/*"]
 }

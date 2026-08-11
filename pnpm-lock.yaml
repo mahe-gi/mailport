@@ -50,6 +50,30 @@ importers:
         specifier: ^6.0.0
         version: 6.4.3(@types/node@26.1.2)(tsx@4.23.6)
 
+  examples/express:
+    dependencies:
+      mailport:
+        specifier: workspace:*
+        version: link:../../packages/mailport
+
+  examples/fastify:
+    dependencies:
+      mailport:
+        specifier: workspace:*
+        version: link:../../packages/mailport
+
+  examples/large-attachment:
+    dependencies:
+      mailport:
+        specifier: workspace:*
+        version: link:../../packages/mailport
+
+  examples/nextjs:
+    dependencies:
+      mailport:
+        specifier: workspace:*
+        version: link:../../packages/mailport
+
   examples/node:
     dependencies:
       '@mailport/core':
@@ -58,6 +82,16 @@ importers:
       '@mailport/testing':
         specifier: workspace:*
         version: link:../../packages/testing
+
+  examples/vitest:
+    dependencies:
+      mailport:
+        specifier: workspace:*
+        version: link:../../packages/mailport
+    devDependencies:
+      vitest:
+        specifier: ^3.0.0
+        version: 3.2.7(@types/node@26.1.2)(supports-color@7.2.0)(tsx@4.23.6)
 
   packages/core: {}
 

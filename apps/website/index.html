@@ -3,15 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MailPort — Developer-Friendly Streaming Email SDK for Node.js</title>
+    <title>MailPort – Testable Streaming Email SDK for Node.js</title>
     <meta
       name="description"
-      content="MailPort is a TypeScript-first, zero-dependency streaming email SDK for Node.js with SMTP transport, zero-copy MIME generation, and in-memory test utilities."
+      content="Test Node.js emails without sending them and stream large attachments with bounded memory using a type-safe SMTP and MIME SDK."
     />
+    <link rel="canonical" href="https://mailport-site.pages.dev/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mailport-site.pages.dev/" />
+    <meta property="og:title" content="MailPort – Testable Streaming Email SDK for Node.js" />
+    <meta
+      property="og:description"
+      content="Test Node.js emails without sending them and stream large attachments with bounded memory using a type-safe SMTP and MIME SDK."
+    />
+    <meta property="og:image" content="https://mailport-site.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mailport-site.pages.dev/" />
+    <meta name="twitter:title" content="MailPort – Testable Streaming Email SDK for Node.js" />
+    <meta
+      name="twitter:description"
+      content="Test Node.js emails without sending them and stream large attachments with bounded memory using a type-safe SMTP and MIME SDK."
+    />
+    <meta name="twitter:image" content="https://mailport-site.pages.dev/og-image.png" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MailPort",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Node.js",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Type-safe Node.js email SDK focused on deterministic email testing, bounded-memory MIME streaming, strict SMTP security defaults and structured delivery errors."
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./src/style.css" />
@@ -20,7 +62,7 @@
     <!-- Header -->
     <header class="navbar" role="banner">
       <div class="nav-container">
-        <a href="#" class="brand" aria-label="MailPort Home">
+        <a href="/" class="brand" aria-label="MailPort Home">
           <svg
             class="brand-logo"
             viewBox="0 0 24 24"
@@ -37,16 +79,17 @@
             <path d="M15 18h6"></path>
           </svg>
           <span class="brand-text">MailPort</span>
-          <span class="badge">v0.0.1</span>
+          <span class="badge">Developer Preview · v0.0.3</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#overview" class="nav-link">Overview</a>
-          <a href="#quickstart" class="nav-link">Quick Start</a>
-          <a href="#packages" class="nav-link">Packages</a>
-          <a href="#docs" class="nav-link">Documentation</a>
-          <a href="#examples" class="nav-link">Examples</a>
-          <a href="#api" class="nav-link">API Reference</a>
+          <a href="/docs/getting-started" class="nav-link">Docs</a>
+          <a href="/docs/smtp" class="nav-link">SMTP</a>
+          <a href="/docs/testing" class="nav-link">Testing</a>
+          <a href="/compare/nodemailer" class="nav-link">Compare</a>
+          <a href="/benchmarks" class="nav-link">Benchmarks</a>
+          <a href="/playground" class="nav-link">Playground</a>
+          <a href="/changelog" class="nav-link">Changelog</a>
         </nav>
 
         <div class="nav-actions">
@@ -57,7 +100,7 @@
             class="btn btn-subtle"
             aria-label="npm package"
           >
-            npm v0.0.1
+            npm v0.0.3
           </a>
           <a
             href="https://github.com/mahe-gi/mailport"
@@ -83,12 +126,21 @@
         <div class="container">
           <div class="hero-grid">
             <div class="hero-left">
-              <span class="status-tag">Published Open Source SDK</span>
-              <h1 class="hero-title">TypeScript-First, Streaming Email SDK for Node.js</h1>
+              <span class="status-tag">Developer Preview · v0.0.3</span>
+              <h1 class="hero-title">Test every email without sending one.</h1>
+              <h2
+                style="
+                  font-size: 1.25rem;
+                  color: var(--muted);
+                  font-weight: 600;
+                  margin-bottom: 1rem;
+                "
+              >
+                Stream large attachments without buffering the complete file.
+              </h2>
               <p class="hero-description">
-                MailPort is a developer-friendly Node.js email engine providing zero-copy MIME
-                stream generation, robust SMTP transport with strict security defaults, and
-                zero-network in-memory test utilities.
+                MailPort is a type-safe Node.js email SDK with an in-memory test inbox,
+                bounded-memory MIME streaming, strict TLS defaults and structured delivery errors.
               </p>
 
               <div class="install-card">
@@ -102,8 +154,8 @@
               </div>
 
               <div class="hero-actions">
-                <a href="#quickstart" class="btn btn-primary">Quick Start Guide →</a>
-                <a href="#docs" class="btn btn-secondary">Documentation</a>
+                <a href="#playground" class="btn btn-primary">TRY THE MIME PLAYGROUND →</a>
+                <a href="#quickstart" class="btn btn-secondary">INSTALL MAILPORT</a>
               </div>
             </div>
 
@@ -118,7 +170,7 @@
 <span class="kw">const</span> mailer = <span class="fn">createMailer</span>({
   transport: <span class="fn">smtp</span>({
     host: process.env.SMTP_HOST!,
-    port: <span class="num">587</span>,
+    port: Number(process.env.SMTP_PORT) || <span class="num">587</span>,
     tls: <span class="str">'starttls'</span>,
     auth: {
       user: process.env.SMTP_USER!,
@@ -128,10 +180,10 @@
 });
 
 <span class="kw">const</span> result = <span class="kw">await</span> mailer.<span class="fn">send</span>({
-  from: <span class="str">'sender@example.com'</span>,
+  from: process.env.SMTP_FROM || <span class="str">'sender@example.com'</span>,
   to: <span class="str">'recipient@example.com'</span>,
   subject: <span class="str">'Hello from MailPort'</span>,
-  text: <span class="str">'MailPort is working.'</span>,
+  text: <span class="str">'MailPort is working cleanly.'</span>,
 });
 
 console.<span class="fn">log</span>(result.id, result.accepted);</code></pre>
@@ -141,14 +193,95 @@ console.<span class="fn">log</span>(result.id, result.accepted);</code></pre>
         </div>
       </section>
 
+      <!-- Playground Simulator Section -->
+      <section class="section alt-bg" id="playground">
+        <div class="container">
+          <div class="section-heading">
+            <h2>MIME & Transport Simulator Playground</h2>
+            <p>Test bounded-memory MIME stream generation live in your browser.</p>
+          </div>
+
+          <div class="disclaimer-banner">
+            <span>ℹ️</span>
+            <strong
+              >This playground runs locally in your browser. It does not send email or transmit SMTP
+              credentials.</strong
+            >
+          </div>
+
+          <div class="playground-box">
+            <div class="playground-grid">
+              <div class="playground-inputs">
+                <div class="form-group">
+                  <label for="sim-from">From Address</label>
+                  <input
+                    type="text"
+                    id="sim-from"
+                    class="form-control"
+                    value="sender@example.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="sim-to">To Address</label>
+                  <input
+                    type="text"
+                    id="sim-to"
+                    class="form-control"
+                    value="recipient@example.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="sim-subject">Subject</label>
+                  <input
+                    type="text"
+                    id="sim-subject"
+                    class="form-control"
+                    value="Streaming Attachment Test"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="sim-attachment">Stream Attachment Size</label>
+                  <select id="sim-attachment" class="form-control">
+                    <option value="none">No Attachment (Text Only)</option>
+                    <option value="1mb" selected>1 MB Streamed Attachment</option>
+                    <option value="10mb">10 MB Streamed Attachment</option>
+                    <option value="100mb">100 MB Streamed Attachment</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="sim-body">Body Text</label>
+                  <textarea id="sim-body" class="form-control" rows="3">
+Hello! Testing MailPort bounded-memory MIME streaming.</textarea>
+                </div>
+
+                <div class="action-row">
+                  <button id="btn-generate" class="btn btn-primary">Generate MIME Stream</button>
+                  <button id="btn-share" class="btn btn-secondary">Share Link</button>
+                  <button id="btn-reset" class="btn btn-outline">Reset</button>
+                </div>
+              </div>
+
+              <div class="playground-output-container">
+                <div class="metrics-bar">
+                  <span id="stat-chunks">Chunks: 0</span>
+                  <span id="stat-bytes">Bytes: 0 KB</span>
+                  <span id="stat-duration">Duration: 0 ms</span>
+                </div>
+                <div id="stream-output" class="stream-output">
+                  Click "Generate MIME Stream" to simulate streaming.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Package Architecture Comparison -->
-      <section class="section alt-bg" id="packages">
+      <section class="section" id="packages">
         <div class="container">
           <div class="section-heading">
             <h2>Package Architecture</h2>
-            <p>
-              Choose between the single unified umbrella package or individual modular packages.
-            </p>
+            <p>Choose between the unified umbrella package or modular individual packages.</p>
           </div>
 
           <div class="table-wrapper">
@@ -156,401 +289,46 @@ console.<span class="fn">log</span>(result.id, result.accepted);</code></pre>
               <thead>
                 <tr>
                   <th>Package Name</th>
+                  <th>Version</th>
                   <th>Purpose</th>
                   <th>Installation</th>
-                  <th>Dependencies</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><code>mailport</code></td>
+                  <td><code>0.0.3</code></td>
                   <td>Unified umbrella SDK (Wraps core, MIME, SMTP, and testing)</td>
                   <td><code>npm install mailport</code></td>
-                  <td>Core + Transports</td>
                 </tr>
                 <tr>
                   <td><code>@mailport/core</code></td>
+                  <td><code>0.0.3</code></td>
                   <td>Core mailer engine, types, address validation, error hierarchy</td>
                   <td><code>npm install @mailport/core</code></td>
-                  <td><strong>Zero Dependencies</strong></td>
                 </tr>
                 <tr>
                   <td><code>@mailport/mime</code></td>
-                  <td>Zero-copy streaming MIME builder, Base64 & Quoted-Printable encoders</td>
+                  <td><code>0.0.3</code></td>
+                  <td>Bounded-memory streaming MIME builder & encoders</td>
                   <td><code>npm install @mailport/mime</code></td>
-                  <td><code>@mailport/core</code></td>
                 </tr>
                 <tr>
                   <td><code>@mailport/smtp</code></td>
-                  <td>Reliable SMTP transport with STARTTLS, SASL, and dot-stuffing</td>
+                  <td><code>0.0.3</code></td>
+                  <td>Reliable SMTP transport supporting STARTTLS & SASL</td>
                   <td><code>npm install @mailport/smtp</code></td>
-                  <td><code>@mailport/core</code>, <code>@mailport/mime</code></td>
                 </tr>
                 <tr>
                   <td><code>@mailport/testing</code></td>
+                  <td><code>0.0.3</code></td>
                   <td>
-                    Network-free <code>InMemoryTransport</code> and inspectable
-                    <code>InMemoryInbox</code>
+                    Zero-network <code>InMemoryTransport</code> and <code>InMemoryInbox</code>
                   </td>
                   <td><code>npm install --save-dev @mailport/testing</code></td>
-                  <td><code>@mailport/core</code></td>
                 </tr>
               </tbody>
             </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- Key Capabilities Section -->
-      <section class="section" id="capabilities">
-        <div class="container">
-          <div class="section-heading">
-            <h2>Designed for Stability & Performance</h2>
-            <p>
-              Built to handle high-throughput transactional emails cleanly in Node.js 22+
-              environments.
-            </p>
-          </div>
-
-          <div class="features-grid">
-            <div class="card">
-              <div class="card-icon">⚡</div>
-              <h3>Constant Memory Streaming</h3>
-              <p>
-                Generates RFC-compliant MIME streams chunk-by-chunk directly from AsyncIterable
-                sources with constant ~10 MB memory usage on 100 MB attachments.
-              </p>
-            </div>
-
-            <div class="card">
-              <div class="card-icon">🔒</div>
-              <h3>Strict Security Defaults</h3>
-              <p>
-                Strict certificate and hostname validation enabled by default over TLS sockets.
-                Insecure TLS verification overrides are disallowed in production.
-              </p>
-            </div>
-
-            <div class="card">
-              <div class="card-icon">🧪</div>
-              <h3>Zero-Network Test Utilities</h3>
-              <p>
-                Includes `@mailport/testing` with `InMemoryTransport` and `InMemoryInbox` to write
-                fast unit and integration tests without network sockets or third-party API mocks.
-              </p>
-            </div>
-
-            <div class="card">
-              <div class="card-icon">🔍</div>
-              <h3>Phase-Aware Delivery State</h3>
-              <p>
-                Classifies errors accurately into `not-sent`, `uncertain`, and `sent` states to
-                protect against duplicate emails during network disconnects.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Comprehensive Documentation Tabs -->
-      <section class="section alt-bg" id="docs">
-        <div class="container">
-          <div class="section-heading">
-            <h2>Documentation & Guides</h2>
-            <p>
-              Comprehensive guides and examples for building, testing, and handling errors with
-              MailPort.
-            </p>
-          </div>
-
-          <div class="docs-layout">
-            <aside class="docs-sidebar">
-              <ul class="sidebar-links" role="tablist">
-                <li>
-                  <button class="side-btn active" role="tab" data-target="doc-quickstart">
-                    Quick Start
-                  </button>
-                </li>
-                <li>
-                  <button class="side-btn" role="tab" data-target="doc-installation">
-                    Installation Options
-                  </button>
-                </li>
-                <li>
-                  <button class="side-btn" role="tab" data-target="doc-smtp">SMTP Transport</button>
-                </li>
-                <li>
-                  <button class="side-btn" role="tab" data-target="doc-mime">MIME Engine</button>
-                </li>
-                <li>
-                  <button class="side-btn" role="tab" data-target="doc-testing">
-                    Testing & Mocks
-                  </button>
-                </li>
-                <li>
-                  <button class="side-btn" role="tab" data-target="doc-errors">
-                    Error Handling
-                  </button>
-                </li>
-                <li>
-                  <button class="side-btn" role="tab" data-target="doc-security">
-                    Security & TLS
-                  </button>
-                </li>
-                <li>
-                  <button class="side-btn" role="tab" data-target="doc-api">API Reference</button>
-                </li>
-              </ul>
-            </aside>
-
-            <article class="docs-body">
-              <!-- Quick Start -->
-              <div class="doc-pane active" id="doc-quickstart">
-                <h3>Quick Start</h3>
-                <p>
-                  The simplest way to use MailPort is installing the unified
-                  <code>mailport</code> package:
-                </p>
-                <div class="code-block">
-                  <pre><code>npm install mailport</code></pre>
-                </div>
-
-                <p>Create a mailer instance, configure an SMTP transport, and send a message:</p>
-                <div class="code-block">
-                  <pre><code>import { createMailer, smtp } from 'mailport';
-
-const mailer = createMailer({
-  transport: smtp({
-    host: process.env.SMTP_HOST!,
-    port: 587,
-    tls: 'starttls',
-    auth: {
-      user: process.env.SMTP_USER!,
-      pass: process.env.SMTP_PASSWORD!,
-    },
-  }),
-});
-
-const result = await mailer.send({
-  from: 'hello@example.com',
-  to: 'user@example.com',
-  subject: 'Hello from MailPort',
-  text: 'MailPort is working.',
-});
-
-console.log('Message ID:', result.id);
-console.log('Status:', result.status);
-console.log('Accepted recipients:', result.accepted);</code></pre>
-                </div>
-              </div>
-
-              <!-- Installation -->
-              <div class="doc-pane" id="doc-installation">
-                <h3>Installation Options</h3>
-                <p>MailPort offers both a single umbrella package and modular packages.</p>
-
-                <h4>Option A: Umbrella Package</h4>
-                <div class="code-block">
-                  <pre><code>npm install mailport</code></pre>
-                </div>
-
-                <h4>Option B: Modular Packages</h4>
-                <div class="code-block">
-                  <pre><code>npm install @mailport/core @mailport/smtp @mailport/mime
-npm install --save-dev @mailport/testing</code></pre>
-                </div>
-              </div>
-
-              <!-- SMTP Transport -->
-              <div class="doc-pane" id="doc-smtp">
-                <h3>SMTP Transport</h3>
-                <p>
-                  The <code>@mailport/smtp</code> package connects to SMTP servers, issues EHLO
-                  handshakes, upgrades TLS via STARTTLS, authenticates with SASL PLAIN/LOGIN, and
-                  streams dot-stuffed MIME bodies.
-                </p>
-                <div class="code-block">
-                  <pre><code>import { smtp } from '@mailport/smtp';
-
-const transport = smtp({
-  host: 'smtp.example.com',
-  port: 587,
-  tls: 'starttls', // 'starttls' | 'implicit' | 'none'
-  auth: {
-    user: process.env.SMTP_USER!,
-    pass: process.env.SMTP_PASSWORD!,
-    method: 'plain', // 'plain' | 'login'
-  },
-  timeoutMs: 30000,
-});</code></pre>
-                </div>
-              </div>
-
-              <!-- MIME Engine -->
-              <div class="doc-pane" id="doc-mime">
-                <h3>MIME Engine</h3>
-                <p>
-                  <code>@mailport/mime</code> constructs RFC 5322 and RFC 2045 compliant MIME
-                  message streams without loading entire large attachments into memory buffers.
-                </p>
-                <div class="code-block">
-                  <pre><code>import { prepareMessage } from '@mailport/core';
-import { createMimeMessage } from '@mailport/mime';
-
-const prepared = prepareMessage({
-  from: 'sender@example.com',
-  to: 'recipient@example.com',
-  subject: 'Large File Stream',
-  attachments: [{
-    type: 'stream',
-    filename: 'data.bin',
-    stream: getFileStreamSource(),
-  }],
-});
-
-const mimeStream = createMimeMessage(prepared);
-for await (const chunk of mimeStream) {
-  // Process or write chunk directly to network socket
-}</code></pre>
-                </div>
-              </div>
-
-              <!-- Testing -->
-              <div class="doc-pane" id="doc-testing">
-                <h3>Testing & Mocks</h3>
-                <p>
-                  <code>@mailport/testing</code> provides a zero-network transport that captures
-                  outgoing messages in an inspectable memory inbox.
-                </p>
-                <div class="code-block">
-                  <pre><code>import { describe, expect, it } from 'vitest';
-import { InMemoryTransport, createTestMailer } from '@mailport/testing';
-
-describe('User Registration', () => {
-  it('sends welcome email', async () => {
-    const transport = new InMemoryTransport();
-    const mailer = createTestMailer({ transport });
-
-    await mailer.send({
-      from: 'app@example.com',
-      to: 'newuser@example.com',
-      subject: 'Welcome!',
-      text: 'Thank you for signing up.',
-    });
-
-    expect(transport.inbox.count).toBe(1);
-    const latest = transport.inbox.latest();
-    expect(latest?.to[0].address).toBe('newuser@example.com');
-  });
-});</code></pre>
-                </div>
-              </div>
-
-              <!-- Error Handling -->
-              <div class="doc-pane" id="doc-errors">
-                <h3>Error Handling</h3>
-                <p>Catch typed exceptions inheriting from <code>MailError</code>:</p>
-                <div class="code-block">
-                  <pre><code>import {
-  MailError,
-  MailAuthError,
-  MailConnectionError,
-  MailUncertainError,
-} from '@mailport/core';
-
-try {
-  await mailer.send(message);
-} catch (err) {
-  if (err instanceof MailAuthError) {
-    console.error('SMTP credentials rejected');
-  } else if (err instanceof MailConnectionError) {
-    console.error('Network failed before send. Safe to retry:', err.deliveryState === 'not-sent');
-  } else if (err instanceof MailUncertainError) {
-    console.error('Socket disconnected after body send. Do NOT retry automatically!');
-  }
-}</code></pre>
-                </div>
-              </div>
-
-              <!-- Security -->
-              <div class="doc-pane" id="doc-security">
-                <h3>Security & TLS Defaults</h3>
-                <p>
-                  MailPort strictly enforces TLS hostname and certificate validation by default.
-                  Always pass credentials via environment variables and never commit passwords to
-                  source control.
-                </p>
-                <div class="code-block">
-                  <pre><code>// Recommended production TLS configuration
-const transport = smtp({
-  host: 'smtp.provider.com',
-  port: 587,
-  tls: 'starttls',
-  // Custom CA can be passed when needed:
-  // ca: readFileSync('/path/to/ca.pem'),
-});</code></pre>
-                </div>
-              </div>
-
-              <!-- API Reference -->
-              <div class="doc-pane" id="doc-api">
-                <h3>API Reference</h3>
-                <h4><code>createMailer(options: MailerOptions): Mailer</code></h4>
-                <p>Instantiates a new Mailer wrapping the given transport.</p>
-
-                <h4><code>smtp(options: SmtpTransportOptions): MailTransport</code></h4>
-                <p>Factory function returning an SMTP transport instance.</p>
-
-                <h4><code>MailResult</code></h4>
-                <p>
-                  Returned by <code>mailer.send()</code> containing <code>id</code>,
-                  <code>status</code>, <code>accepted</code>, <code>rejected</code>, and
-                  <code>durationMs</code>.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Code Examples Section -->
-      <section class="section" id="examples">
-        <div class="container">
-          <div class="section-heading">
-            <h2>Copy-Paste Examples</h2>
-            <p>Ready-to-use patterns for common email scenarios.</p>
-          </div>
-
-          <div class="examples-grid">
-            <div class="example-card">
-              <h3>Sending HTML Email with Text Fallback</h3>
-              <div class="code-block">
-                <pre><code>await mailer.send({
-  from: 'noreply@example.com',
-  to: 'user@example.com',
-  subject: 'Monthly Account Statement',
-  text: 'Your statement is ready. Please log in to view.',
-  html: '&lt;h1&gt;Monthly Statement&lt;/h1&gt;&lt;p&gt;Your statement is ready.&lt;/p&gt;',
-});</code></pre>
-              </div>
-            </div>
-
-            <div class="example-card">
-              <h3>Handling Partial Recipient Rejection</h3>
-              <div class="code-block">
-                <pre><code>const result = await mailer.send({
-  from: 'sender@example.com',
-  to: ['valid@example.com', 'invalid@example.com'],
-  subject: 'Team Update',
-  text: 'Hello Team',
-});
-
-if (result.status === 'partially-accepted') {
-  console.log('Accepted:', result.accepted);
-  console.log('Rejected:', result.rejected);
-}</code></pre>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -577,9 +355,8 @@ if (result.status === 'partially-accepted') {
               rel="noopener noreferrer"
               >npm</a
             >
-            <a href="https://mailport-site.pages.dev" target="_blank" rel="noopener noreferrer"
-              >Documentation</a
-            >
+            <a href="/docs/getting-started">Documentation</a>
+            <a href="/compare/nodemailer">Nodemailer Comparison</a>
             <a
               href="https://github.com/mahe-gi/mailport/issues"
               target="_blank"
