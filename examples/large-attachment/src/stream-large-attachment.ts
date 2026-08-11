@@ -12,7 +12,7 @@ async function* generate10MbStream(): AsyncIterable<Uint8Array> {
 }
 
 async function main(): Promise<void> {
-  console.log('MailPort — Large Attachment Streaming Example');
+  console.log('MailPort: Large Attachment Streaming Example');
 
   const mailer = createTestMailer();
   const initialMemory = process.memoryUsage();

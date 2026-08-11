@@ -2,7 +2,7 @@ import { MailAuthError, MailError, Mailer } from '@mailport/core';
 import { InMemoryTransport } from '@mailport/testing';
 
 async function main(): Promise<void> {
-  console.log('MailPort — Basic Node.js Example');
+  console.log('MailPort: Basic Node.js Example');
 
   // 1. Create transport and test mailer
   const transport = new InMemoryTransport();

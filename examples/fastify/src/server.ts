@@ -1,6 +1,6 @@
 import { MailError, createMailer, smtp } from 'mailport';
 
-console.log('MailPort — Fastify Plugin Pattern Example');
+console.log('MailPort: Fastify Plugin Pattern Example');
 
 const mailer = createMailer({
   transport: smtp({

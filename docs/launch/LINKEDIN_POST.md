@@ -1,6 +1,6 @@
 # LinkedIn Launch Post Draft
 
-🚀 Excited to announce the Developer Preview release of **MailPort** — a modern, type-safe Node.js email SDK focused on deterministic testing and bounded-memory attachment streaming.
+🚀 Excited to announce the Developer Preview release of **MailPort**: a modern, type-safe Node.js email SDK focused on deterministic testing and bounded-memory attachment streaming.
 
 ### Why MailPort?
 

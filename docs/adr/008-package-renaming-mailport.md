@@ -5,7 +5,7 @@
 
 ## Context & Problem Statement
 
-During early development (Milestones 1–2), the workspace used `Project Relay` and `@project-relay/*` as a temporary internal brand and package namespace while evaluating trademark availability and public npm scope ownership (ADR-005).
+During early development (Milestones 1 2), the workspace used `Project Relay` and `@project-relay/*` as a temporary internal brand and package namespace while evaluating trademark availability and public npm scope ownership (ADR-005).
 
 The npm username `mailport` has been created, securing `@mailport` as the official scoped package namespace. We now need to transition the codebase from the temporary internal name `Project Relay` (`@project-relay/*`) to the permanent public brand name `MailPort` (`@mailport/*`).
 

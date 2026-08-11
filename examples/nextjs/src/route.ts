@@ -1,6 +1,6 @@
 import { MailError, createMailer, smtp } from 'mailport';
 
-console.log('MailPort — Next.js Route Handler Pattern Example');
+console.log('MailPort: Next.js Route Handler Pattern Example');
 
 const mailer = createMailer({
   transport: smtp({

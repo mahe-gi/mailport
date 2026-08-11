@@ -89,7 +89,7 @@ npx mailport doctor [options]
 ## 5. Sample Terminal Output
 
 ```
-MailPort Doctor v0.1.0 — SMTP & MIME Diagnostic Tool
+MailPort Doctor v0.1.0: SMTP & MIME Diagnostic Tool
 
 [✓] 1. Configuration Shape    : Valid (host=smtp.example.com, port=587, tls=starttls)
 [✓] 2. DNS Resolution         : Resolved 93.184.216.34 (RTT 12 ms)

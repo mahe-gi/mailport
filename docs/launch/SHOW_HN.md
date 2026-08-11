@@ -1,6 +1,6 @@
-# Show HN: MailPort – a streaming and testable email SDK for Node.js
+# Show HN: MailPort a streaming and testable email SDK for Node.js
 
-**Title**: Show HN: MailPort – a streaming and testable email SDK for Node.js
+**Title**: Show HN: MailPort a streaming and testable email SDK for Node.js
 
 **Link**: [https://github.com/mahe-gi/mailport](https://github.com/mahe-gi/mailport)
 

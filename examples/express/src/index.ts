@@ -1,6 +1,6 @@
 import { MailError, createMailer, smtp } from 'mailport';
 
-console.log('MailPort — Express.js Integration Pattern Example');
+console.log('MailPort: Express.js Integration Pattern Example');
 
 const mailer = createMailer({
   transport: smtp({

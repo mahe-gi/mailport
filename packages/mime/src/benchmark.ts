@@ -143,7 +143,7 @@ async function benchmarkPayloadSize(
 }
 
 async function runMimeBenchmarkSuite(): Promise<void> {
-  console.log('MailPort — Multi-Run Streaming MIME Memory Delta Benchmark (3 passes per size)');
+  console.log('MailPort: Multi-Run Streaming MIME Memory Delta Benchmark (3 passes per size)');
   console.log('Note: Throughput figures represent local synthetic loopback stream processing.');
   console.log(
     '====================================================================================================',

@@ -1,4 +1,4 @@
-# MailPort — Development Progress
+# MailPort: Development Progress
 
 ## Repository Overview & Architecture
 

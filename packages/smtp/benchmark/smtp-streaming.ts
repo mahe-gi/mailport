@@ -3,7 +3,7 @@ import { smtp } from '../src/index.js';
 import { FakeSmtpServer } from '../test/support/fake-smtp-server.js';
 
 async function runSmtpStreamingBenchmark(): Promise<void> {
-  console.log('MailPort — 100 MB SMTP Streaming Benchmark');
+  console.log('MailPort: 100 MB SMTP Streaming Benchmark');
   console.log('--------------------------------------------------');
 
   const server = new FakeSmtpServer();
